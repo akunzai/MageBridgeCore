@@ -70,7 +70,7 @@ jobs:
       - name: Pull service images
         working-directory: .devcontainer
         # Tags come from compose.yml (SSOT); only Hub services — not joomla/openmage.
-        run: docker compose pull mysql traefik
+        run: docker compose pull mysql traefik joomla-localhost-proxy openmage-localhost-proxy
 
       - name: Resolve Joomla version
         id: joomla-version

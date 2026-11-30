@@ -80,7 +80,7 @@ curl --cacert "$(mkcert -CAROOT)/rootCA.pem" 'https://www.dev.localhost:8443'
 
 Containers trust `.secrets/ca.pem` (a copy of `rootCA.pem`). `generate-certs.sh` uses `mkcert` when it is on `PATH`, and `openssl` otherwise. It never runs `mkcert -install`. Delete the pem files in `.secrets` before regenerating; the script keeps an existing set.
 
-Inside the Compose network those hostnames are Traefik aliases. The host resolver and the container resolver are not the same path.
+curl 7.85 and later resolves any name ending in `.localhost` to loopback and ignores DNS, including the Traefik aliases in `compose.yml`. A socat sidecar shares each app container's network namespace and forwards `127.0.0.1:8443` to Traefik, so in-container curl and PHP still reach the other app over TLS. `getent` and PHP `gethostbyname` use the aliases directly.
 
 ## Admin URLs
 
