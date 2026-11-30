@@ -25,7 +25,7 @@ test.describe('MageBridge Site - Root View', () => {
         if (!href) continue;
 
         // Skip anchor-only links and external Magento links
-        if (href.startsWith('#') || href.includes('store.dev.local')) continue;
+        if (href.startsWith('#') || href.includes('store.dev.localhost')) continue;
 
         // Check for malformed URLs (view=root followed immediately by path without & or space)
         // Bad: view=rootaccessories/eyewear.html

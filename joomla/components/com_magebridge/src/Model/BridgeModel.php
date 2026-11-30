@@ -792,7 +792,7 @@ class BridgeModel
             return '';
         }
 
-        // Ensure domain starts with dot for subdomain sharing (e.g., '.dev.local')
+        // Ensure domain starts with dot for subdomain sharing (e.g., '.dev.localhost')
         if (!str_starts_with($cookieDomain, '.')) {
             $cookieDomain = '.' . $cookieDomain;
         }

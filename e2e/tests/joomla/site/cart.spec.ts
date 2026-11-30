@@ -170,7 +170,7 @@ test.describe('MageBridge Site - Cart Synchronization', () => {
   test.describe('Cart Synchronization Between OpenMage and Joomla', () => {
     test('should sync cart when using shared cookie domain', async ({ page, context }) => {
       // This test uses shared Playwright context (cookies shared)
-      // Simulates behavior when cookie_domain is set to '.dev.local'
+      // Simulates behavior when cookie_domain is set to '.dev.localhost'
 
       // Step 1: Verify initial cart state in Joomla is empty
       await page.goto('/index.php/store');
@@ -182,7 +182,7 @@ test.describe('MageBridge Site - Cart Synchronization', () => {
       expect(cartContentBefore).toContain('No items');
 
       // Step 2: Open OpenMage frontend in a new page (same context = shared cookies)
-      const openmageUrl = process.env.OPENMAGE_URL || 'https://store.dev.local:8443';
+      const openmageUrl = process.env.OPENMAGE_URL || 'https://store.dev.localhost:8443';
       const openmagePage = await context.newPage();
       await openmagePage.goto(`${openmageUrl}/`);
 
@@ -241,7 +241,7 @@ test.describe('MageBridge Site - Cart Synchronization', () => {
 
       // Step 2: Create a separate browser context for OpenMage (cookies isolated)
       const openmageContext = await browser.newContext({
-        baseURL: process.env.OPENMAGE_URL || 'https://store.dev.local:8443',
+        baseURL: process.env.OPENMAGE_URL || 'https://store.dev.localhost:8443',
         ignoreHTTPSErrors: true,
       });
       const openmagePage = await openmageContext.newPage();

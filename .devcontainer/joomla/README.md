@@ -6,7 +6,7 @@ The `install.sh` script automatically configures the following:
 - MageBridge extension installation
 - Enable MageBridge plugins (Authentication, Content, Core, Magento, System, User)
 - MageBridge configuration:
-  - Hostname: `store.dev.local`
+  - Hostname: `store.dev.localhost`
   - API User: `magebridge_api`
   - API Key: `ChangeTheAp1K3y`
   - Protocol: `HTTPS`
@@ -18,11 +18,11 @@ The `install.sh` script automatically configures the following:
 
 You can customize the configuration by setting these environment variables in `.env`:
 
-| Variable                | Default            | Description         |
-| ----------------------- | ------------------ | ------------------- |
-| `MAGEBRIDGE_HOST`       | `store.dev.local`  | OpenMage hostname   |
-| `MAGEBRIDGE_API_USER`   | `magebridge_api`   | API username        |
-| `MAGEBRIDGE_API_KEY`    | `ChangeTheAp1K3y`  | API key             |
+| Variable                | Default                 | Description         |
+| ----------------------- | ----------------------- | ------------------- |
+| `MAGEBRIDGE_HOST`       | `store.dev.localhost`   | OpenMage hostname   |
+| `MAGEBRIDGE_API_USER`   | `magebridge_api`        | API username        |
+| `MAGEBRIDGE_API_KEY`    | `ChangeTheAp1K3y`       | API key             |
 
 ## Test Data Seeding
 

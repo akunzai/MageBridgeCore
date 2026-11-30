@@ -37,12 +37,11 @@ Composer scripts define the primary gate; see `composer.json` for task definitio
 Run once, by a person. The start command fails until they are done.
 
 - [ ] Install toolchain: `mise install` (PHP 8.4, Composer, Bun)
-- [ ] Trust local certificates for Docker stack: `.devcontainer/generate-certs.sh .secrets`
-- [ ] Add local hosts entry: `127.0.0.1 www.dev.local store.dev.local` to `/etc/hosts`
+- [ ] Generate dev-stack TLS materials without `sudo`: `.devcontainer/generate-certs.sh .secrets` (trusting the CA in a browser is in `.devcontainer/README.md`; `*.dev.localhost` needs no `/etc/hosts` entry)
 
 ## Ports
 
-Traefik binds host ports `8080` (HTTP) and `8443` (HTTPS) on loopback (`127.0.0.1`), avoiding collisions with host-level services and rootless container engines (such as Podman). This stack is reached by hostname with port 8443 (`www.dev.local:8443`, `store.dev.local:8443`). **Only one agent runs the environment at a time**; the lock is `.devcontainer/.lock`.
+Traefik binds host ports `8080` (HTTP) and `8443` (HTTPS) on loopback (`127.0.0.1`), avoiding collisions with host-level services and rootless container engines (such as Podman). This stack is reached by hostname with port 8443 (`www.dev.localhost:8443`, `store.dev.localhost:8443`). The host resolves `*.dev.localhost` to loopback, so no `/etc/hosts` entry is required. **Only one agent runs the environment at a time**; the lock is `.devcontainer/.lock`.
 
 ## Changes that need a deployed environment
 
