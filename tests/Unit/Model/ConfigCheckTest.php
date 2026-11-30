@@ -62,7 +62,7 @@ final class ConfigCheckTest extends TestCase
     {
         return [
             'fqdn' => ['store.example.com', false],
-            'local' => ['store.dev.local', false],
+            'local' => ['store.dev.localhost', false],
             'ipv4' => ['192.168.1.10', false],
             'port' => ['store.example.com:8080', false],
             'url' => ['https://store.example.com', true],

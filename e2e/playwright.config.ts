@@ -24,7 +24,7 @@ export default defineConfig({
     timeout: 5000,
   },
   use: {
-    baseURL: process.env.BASE_URL || 'https://www.dev.local:8443',
+    baseURL: process.env.BASE_URL || 'https://www.dev.localhost:8443',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     ignoreHTTPSErrors: true,
@@ -34,7 +34,7 @@ export default defineConfig({
     video: 'off',
     launchOptions: {
       args: [
-        '--host-resolver-rules=MAP *dev.local 127.0.0.1',
+        '--host-resolver-rules=MAP *dev.localhost 127.0.0.1',
         '--disable-gpu',
         '--disable-dev-shm-usage',
         '--disable-background-networking',
@@ -82,7 +82,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         storageState: 'playwright/.auth/openmage-admin.json',
-        baseURL: process.env.OPENMAGE_URL || 'https://store.dev.local:8443',
+        baseURL: process.env.OPENMAGE_URL || 'https://store.dev.localhost:8443',
       },
       dependencies: ['setup-openmage'],
       testMatch: /openmage\/admin\/.*\.spec\.ts/,

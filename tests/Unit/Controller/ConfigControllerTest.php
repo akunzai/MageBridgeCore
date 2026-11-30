@@ -20,7 +20,7 @@ final class ConfigControllerTest extends TestCase
         $post = [
             'jform' => [
                 'config' => [
-                    'host' => 'store.dev.local',
+                    'host' => 'store.dev.localhost',
                     'port' => '8080',
                     'api_user' => 'test_user',
                 ],
@@ -30,7 +30,7 @@ final class ConfigControllerTest extends TestCase
 
         $result = $this->callFixPost($post);
 
-        $this->assertSame('store.dev.local', $result['host']);
+        $this->assertSame('store.dev.localhost', $result['host']);
         $this->assertSame('8080', $result['port']);
         $this->assertSame('test_user', $result['api_user']);
         $this->assertArrayNotHasKey('jform', $result);

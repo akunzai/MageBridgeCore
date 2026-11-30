@@ -20,7 +20,7 @@ export const test = base.extend<{}, { workerStorageState: WorkerStorageState }>(
 
   workerStorageState: [
     async ({ browser }, use) => {
-      const baseURL = process.env.BASE_URL || 'https://www.dev.local:8443';
+      const baseURL = process.env.BASE_URL || 'https://www.dev.localhost:8443';
       const context = await browser.newContext({
         baseURL,
         ignoreHTTPSErrors: true,
