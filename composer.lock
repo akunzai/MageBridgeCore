@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "870b592adaa905774e778ff21b3ba26f",
+    "content-hash": "f3632fcd426e5e9cdf75daf344a2c4e9",
     "packages": [
         {
             "name": "aydin-hassan/magento-core-composer-installer",
@@ -2741,15 +2741,15 @@
         },
         {
             "name": "joomla/joomla-cms",
-            "version": "6.2.0",
+            "version": "6.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/joomla/joomla-cms.git",
-                "reference": "tags/6.2.0"
+                "reference": "tags/6.2.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://github.com/joomla/joomla-cms/releases/download/6.2.0/Joomla_6.2.0-Stable-Full_Package.zip"
+                "url": "https://github.com/joomla/joomla-cms/releases/download/6.2.2/Joomla_6.2.2-Stable-Full_Package.zip"
             },
             "type": "library"
         },
@@ -9957,5 +9957,5 @@
         "php": "8.3.0",
         "ext-intl": "8.1.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

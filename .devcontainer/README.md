@@ -21,7 +21,7 @@ cp "$(mkcert -CAROOT)/rootCA.pem" .secrets/ca.pem
 podman compose up -d
 
 # starting container (Joomla 5)
-podman compose build --build-arg JOOMLA_VERSION=5.4.10 --build-arg PHP_VERSION=8.3 joomla
+podman compose build --build-arg JOOMLA_VERSION=5.4.12 --build-arg PHP_VERSION=8.3 joomla
 podman compose up -d
 
 # starting container for debug
