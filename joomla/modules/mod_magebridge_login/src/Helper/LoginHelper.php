@@ -29,7 +29,7 @@ class LoginHelper
     {
         $user = Factory::getApplication()->getIdentity();
 
-        return (!$user->get('guest')) ? 'logout_link' : 'login_link';
+        return ($user !== null && !$user->guest) ? 'logout_link' : 'login_link';
     }
 
     /**

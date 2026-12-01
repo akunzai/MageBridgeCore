@@ -89,7 +89,7 @@ class RegisterHelper extends ModuleHelper
                 $contents = $cache->get(['JModuleHelper', 'renderModule'], [
                     $module,
                     $params->toArray(),
-                ], $module->id . $user->get('aid', 0));
+                ], $module->id . md5(serialize($user ? $user->getAuthorisedViewLevels() : [])));
                 $contents = trim($contents);
 
                 // If the contents are not empty, there is a cached version so we skip this

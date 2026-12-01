@@ -177,7 +177,7 @@ class ViewList extends View
         $user = Factory::getApplication()->getIdentity();
 
         if (!isset($item->editor)) {
-            $item->editor = $user->get('id');
+            $item->editor = $user->id;
         }
 
         if (!isset($item->checked_out)) {
@@ -188,7 +188,7 @@ class ViewList extends View
             $item->checked_out_time = 0;
         }
 
-        $canCheckin = $user->authorise('core.manage', 'com_checkin') || $item->checked_out == $user->get('id') || $item->checked_out == 0;
+        $canCheckin = $user->authorise('core.manage', 'com_checkin') || $item->checked_out == $user->id || $item->checked_out == 0;
         $checked    = HTMLHelper::_('jgrid.checkedout', $i, $item->editor, $item->checked_out_time, '', $canCheckin);
 
         return $checked;
@@ -269,7 +269,7 @@ class ViewList extends View
         // Import variables
         $user = Factory::getApplication()->getIdentity();
 
-        return $this->table->isCheckedOut($user->get('id'), $item->checked_out);
+        return $this->table->isCheckedOut($user->id ?? 0, $item->checked_out);
     }
 
     /**
