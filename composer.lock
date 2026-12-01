@@ -3812,16 +3812,16 @@
         },
         {
             "name": "openmage/magento-lts",
-            "version": "v20.19.2",
+            "version": "v20.19.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/OpenMage/magento-lts.git",
-                "reference": "11d8d7d2780bfa82fdde5f37dc436be5e4765b57"
+                "reference": "0d549cf3d18f715db2cd83eb470fb1ae2d302924"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/OpenMage/magento-lts/zipball/11d8d7d2780bfa82fdde5f37dc436be5e4765b57",
-                "reference": "11d8d7d2780bfa82fdde5f37dc436be5e4765b57",
+                "url": "https://api.github.com/repos/OpenMage/magento-lts/zipball/0d549cf3d18f715db2cd83eb470fb1ae2d302924",
+                "reference": "0d549cf3d18f715db2cd83eb470fb1ae2d302924",
                 "shasum": ""
             },
             "require": {
@@ -3841,7 +3841,6 @@
                 "ext-json": "*",
                 "ext-libxml": "*",
                 "ext-mbstring": "*",
-                "ext-mysqli": "*",
                 "ext-pdo": "*",
                 "ext-pdo_mysql": "*",
                 "ext-posix": "*",
@@ -3863,8 +3862,9 @@
                 "php-units-of-measure/php-units-of-measure": "^2.2",
                 "phpseclib/mcrypt_compat": "^2.0.3",
                 "phpseclib/phpseclib": "^3.0.14",
-                "shardj/zf1-future": "^1.24.1",
+                "shardj/zf1-future": "^1.27.2",
                 "shipstream/fedex-rest-sdk": "^1.4",
+                "symfony/console": "^5.4 || ^6.4",
                 "symfony/mime": "^6.4",
                 "symfony/polyfill-php82": "^1.33",
                 "symfony/polyfill-php83": "^1.33",
@@ -3918,8 +3918,12 @@
                 "symplify/easy-coding-standard": "^13.0"
             },
             "suggest": {
+                "ext-mysqli": "Only for a connection configured with the deprecated mysqli adapter (Varien_Db_Adapter_Mysqli); OpenMage connects with pdo_mysql.",
                 "n98/magerun": "The n98 magerun cli tools provides some handy tools to work with Magento from command line."
             },
+            "bin": [
+                "bin/openmage"
+            ],
             "type": "magento-source",
             "extra": {
                 "bamarni-bin": {
@@ -3938,6 +3942,9 @@
                 }
             },
             "autoload": {
+                "psr-4": {
+                    "OpenMage\\Console\\": "lib/OpenMage/Console"
+                },
                 "classmap": [
                     "app/OpenMageVersionInterface.php"
                 ]
@@ -3977,7 +3984,7 @@
             "homepage": "https://www.openmage.org/",
             "support": {
                 "issues": "https://github.com/OpenMage/magento-lts/issues",
-                "source": "https://github.com/OpenMage/magento-lts/tree/v20.19.2"
+                "source": "https://github.com/OpenMage/magento-lts/tree/v20.19.3"
             },
             "funding": [
                 {
@@ -3985,7 +3992,7 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-11-30T07:59:18+00:00"
+            "time": "2026-12-01T18:17:25+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
