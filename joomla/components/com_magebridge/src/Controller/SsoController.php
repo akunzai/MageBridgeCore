@@ -31,7 +31,9 @@ class SsoController extends BaseController
         /** @var CMSApplication $app */
         $app = Factory::getApplication();
         $user = $app->getIdentity();
-        $app->login($user->get('id'));
+        if ($user !== null && !$user->guest) {
+            SsoModel::getInstance()->doSSOLogin($user);
+        }
         $redirectUrl = SsoModel::resolveRedirectUrl(
             SsoModel::decodeRedirect($app->getInput()->getString('redirect')),
             (string) BridgeModel::getInstance()->getMagentoUrl()
@@ -47,7 +49,7 @@ class SsoController extends BaseController
         /** @var CMSApplication $app */
         $app = Factory::getApplication();
         $user = $app->getIdentity();
-        $app->logout($user->get('id'));
+        $app->logout($user?->id);
 
         $redirectUrl = SsoModel::resolveRedirectUrl(
             SsoModel::decodeRedirect($app->getInput()->getString('redirect')),

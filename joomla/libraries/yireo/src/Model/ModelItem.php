@@ -206,7 +206,7 @@ class ModelItem extends DataModel
 
         // Get the user metadata
         $now = new Date('now');
-        $uid = $this->user->get('id');
+        $uid = $this->user->id ?? 0;
 
         // Convert the JForm array into the default data-set
         $fieldgroups = ['text', 'basic', 'item'];
@@ -389,7 +389,7 @@ class ModelItem extends DataModel
     public function publish($cid = [], $publish = 1)
     {
         if (count($cid)) {
-            $return = $this->table->publish($cid, $publish, $this->user->get('id'));
+            $return = $this->table->publish($cid, $publish, $this->user->id ?? 0);
 
             return $return;
         }
