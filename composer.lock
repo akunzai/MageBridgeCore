@@ -968,7 +968,7 @@
             "version": "1.18.1",
             "source": {
                 "type": "git",
-                "url": "https://github.com/colinmollenhour/Cm_Cache_Backend_Redis.git",
+                "url": "git@github.com:colinmollenhour/Cm_Cache_Backend_Redis.git",
                 "reference": "bb2b1600915746afd77ac1c9dcb0024229421602"
             },
             "dist": {
@@ -991,7 +991,17 @@
                     "Cm/Cache/Backend/Redis.php"
                 ]
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "scripts": {
+                "test": [
+                    "vendor/bin/phpunit tests"
+                ],
+                "test-performance": [
+                    "PERFORMANCE=1 vendor/bin/phpunit tests --filter testLargePayloadLoop"
+                ],
+                "php-cs-fixer": [
+                    "vendor/bin/php-cs-fixer fix --diff"
+                ]
+            },
             "license": [
                 "BSD-3-Clause-Modification"
             ],
@@ -1002,10 +1012,6 @@
             ],
             "description": "Zend_Cache backend using Redis with full support for tags.",
             "homepage": "https://github.com/colinmollenhour/Cm_Cache_Backend_Redis",
-            "support": {
-                "issues": "https://github.com/colinmollenhour/Cm_Cache_Backend_Redis/issues",
-                "source": "https://github.com/colinmollenhour/Cm_Cache_Backend_Redis/tree/1.18.1"
-            },
             "time": "2026-11-19T16:34:28+00:00"
         },
         {
@@ -1060,7 +1066,7 @@
             "version": "3.3.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/colinmollenhour/Cm_RedisSession.git",
+                "url": "git@github.com:colinmollenhour/Cm_RedisSession.git",
                 "reference": "d86fc3789f884cb4b04a9353022a9a8ce89efbbd"
             },
             "dist": {
@@ -1077,7 +1083,6 @@
                 "magento-hackathon/magento-composer-installer": "Makes it possible to manage this package as a dependency"
             },
             "type": "magento-module",
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "BSD-3-Clause"
             ],
@@ -1088,10 +1093,6 @@
             ],
             "description": "A Redis-based session handler for Magento with optimistic locking.",
             "homepage": "https://github.com/colinmollenhour/Cm_RedisSession",
-            "support": {
-                "issues": "https://github.com/colinmollenhour/Cm_RedisSession/issues",
-                "source": "https://github.com/colinmollenhour/Cm_RedisSession/tree/3.3.0"
-            },
             "time": "2025-05-29T19:31:55+00:00"
         },
         {
@@ -2088,16 +2089,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "8.6.0",
+            "version": "8.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "ba6574fd975ab16f87dc356729a36777c03851e8"
+                "reference": "d55f64afcb060d98a911f6c078e87059092f2aea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/ba6574fd975ab16f87dc356729a36777c03851e8",
-                "reference": "ba6574fd975ab16f87dc356729a36777c03851e8",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/d55f64afcb060d98a911f6c078e87059092f2aea",
+                "reference": "d55f64afcb060d98a911f6c078e87059092f2aea",
                 "shasum": ""
             },
             "require": {
@@ -2195,7 +2196,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/8.6.0"
+                "source": "https://github.com/guzzle/guzzle/tree/8.6.2"
             },
             "funding": [
                 {
@@ -2211,7 +2212,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-22T16:48:13+00:00"
+            "time": "2026-12-01T23:28:28+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -3232,7 +3233,7 @@
             "version": "4.0.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/Cotya/magento-composer-installer.git",
+                "url": "git@github.com:Cotya/magento-composer-installer.git",
                 "reference": "ece5cc5bb2a0150a743619901543036597f9eb5b"
             },
             "dist": {
@@ -3273,7 +3274,17 @@
                     "MagentoHackathon\\Composer": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-0": {
+                    "MagentoHackathon\\Composer\\Magento": "tests/"
+                }
+            },
+            "archive": {
+                "exclude": [
+                    "vendor",
+                    "/tests/FullStackTest/"
+                ]
+            },
             "license": [
                 "OSL-3.0"
             ],
@@ -3310,18 +3321,14 @@
                 "magento",
                 "openmage"
             ],
-            "support": {
-                "issues": "https://github.com/Cotya/magento-composer-installer/issues",
-                "source": "https://github.com/Cotya/magento-composer-installer/tree/4.0.2"
-            },
             "funding": [
                 {
-                    "url": "https://github.com/sponsors/Flyingmana",
-                    "type": "github"
+                    "type": "patreon",
+                    "url": "https://www.patreon.com/Flyingmana"
                 },
                 {
-                    "url": "https://www.patreon.com/Flyingmana",
-                    "type": "patreon"
+                    "type": "github",
+                    "url": "https://github.com/sponsors/Flyingmana"
                 }
             ],
             "time": "2022-04-20T19:23:22+00:00"
@@ -3812,16 +3819,16 @@
         },
         {
             "name": "openmage/magento-lts",
-            "version": "v20.19.3",
+            "version": "v20.19.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/OpenMage/magento-lts.git",
-                "reference": "0d549cf3d18f715db2cd83eb470fb1ae2d302924"
+                "reference": "07165f9a36320a31c9c321df8899f4cf76994f2b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/OpenMage/magento-lts/zipball/0d549cf3d18f715db2cd83eb470fb1ae2d302924",
-                "reference": "0d549cf3d18f715db2cd83eb470fb1ae2d302924",
+                "url": "https://api.github.com/repos/OpenMage/magento-lts/zipball/07165f9a36320a31c9c321df8899f4cf76994f2b",
+                "reference": "07165f9a36320a31c9c321df8899f4cf76994f2b",
                 "shasum": ""
             },
             "require": {
@@ -3984,7 +3991,7 @@
             "homepage": "https://www.openmage.org/",
             "support": {
                 "issues": "https://github.com/OpenMage/magento-lts/issues",
-                "source": "https://github.com/OpenMage/magento-lts/tree/v20.19.3"
+                "source": "https://github.com/OpenMage/magento-lts/tree/v20.19.4"
             },
             "funding": [
                 {
@@ -3992,7 +3999,7 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-12-01T18:17:25+00:00"
+            "time": "2026-12-03T21:39:54+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -6136,16 +6143,16 @@
         },
         {
             "name": "saloonphp/rate-limit-plugin",
-            "version": "v2.5.3",
+            "version": "v2.5.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/saloonphp/rate-limit-plugin.git",
-                "reference": "180c3f757f556da3f9db9988814e7369ee6f0580"
+                "reference": "99564c63eb3065380676b72555ff2f9c0c727d16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/saloonphp/rate-limit-plugin/zipball/180c3f757f556da3f9db9988814e7369ee6f0580",
-                "reference": "180c3f757f556da3f9db9988814e7369ee6f0580",
+                "url": "https://api.github.com/repos/saloonphp/rate-limit-plugin/zipball/99564c63eb3065380676b72555ff2f9c0c727d16",
+                "reference": "99564c63eb3065380676b72555ff2f9c0c727d16",
                 "shasum": ""
             },
             "require": {
@@ -6182,22 +6189,22 @@
             "description": "Handle rate limits beautifully in your Saloon API integrations or SDKs",
             "homepage": "https://github.com/sammyjo20",
             "support": {
-                "source": "https://github.com/saloonphp/rate-limit-plugin/tree/v2.5.3"
+                "source": "https://github.com/saloonphp/rate-limit-plugin/tree/v2.5.4"
             },
-            "time": "2026-10-15T21:04:05+00:00"
+            "time": "2026-12-02T22:19:10+00:00"
         },
         {
             "name": "saloonphp/saloon",
-            "version": "v4.5.2",
+            "version": "v4.5.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/saloonphp/saloon.git",
-                "reference": "378856e6b51abec6c938b054dc7943c394f9051e"
+                "reference": "18b1103ebf30a2bb325ed31ce72f04b3865c1df9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/saloonphp/saloon/zipball/378856e6b51abec6c938b054dc7943c394f9051e",
-                "reference": "378856e6b51abec6c938b054dc7943c394f9051e",
+                "url": "https://api.github.com/repos/saloonphp/saloon/zipball/18b1103ebf30a2bb325ed31ce72f04b3865c1df9",
+                "reference": "18b1103ebf30a2bb325ed31ce72f04b3865c1df9",
                 "shasum": ""
             },
             "require": {
@@ -6258,7 +6265,7 @@
             ],
             "support": {
                 "issues": "https://github.com/saloonphp/saloon/issues",
-                "source": "https://github.com/saloonphp/saloon/tree/v4.5.2"
+                "source": "https://github.com/saloonphp/saloon/tree/v4.5.3"
             },
             "funding": [
                 {
@@ -6266,7 +6273,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-04T21:55:26+00:00"
+            "time": "2026-12-02T21:51:10+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -9556,16 +9563,16 @@
         },
         {
             "name": "tinymce/tinymce",
-            "version": "8.11.0",
+            "version": "8.11.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/tinymce/tinymce-dist.git",
-                "reference": "c3b7b02cbf7bde14582c5e41eb0a82112ca52269"
+                "reference": "adce78c25c191077a35bb6cd8f7dc0f75308eb05"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/tinymce/tinymce-dist/zipball/c3b7b02cbf7bde14582c5e41eb0a82112ca52269",
-                "reference": "c3b7b02cbf7bde14582c5e41eb0a82112ca52269",
+                "url": "https://api.github.com/repos/tinymce/tinymce-dist/zipball/adce78c25c191077a35bb6cd8f7dc0f75308eb05",
+                "reference": "adce78c25c191077a35bb6cd8f7dc0f75308eb05",
                 "shasum": ""
             },
             "type": "component",
@@ -9609,9 +9616,9 @@
                 "wysiwyg"
             ],
             "support": {
-                "source": "https://github.com/tinymce/tinymce-dist/tree/8.11.0"
+                "source": "https://github.com/tinymce/tinymce-dist/tree/8.11.1"
             },
-            "time": "2026-11-25T00:21:58+00:00"
+            "time": "2026-12-03T03:30:51+00:00"
         },
         {
             "name": "vaimo/composer-patches",
@@ -9957,5 +9964,5 @@
         "php": "8.3.0",
         "ext-intl": "8.1.0"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
