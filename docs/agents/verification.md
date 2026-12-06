@@ -32,6 +32,10 @@ Composer scripts define the primary gate; see `composer.json` for task definitio
 | Extension package build | `composer bundle` |
 | E2E test suite (Playwright) | `cd e2e && bun install && bun run --bun test` |
 
+**A flaky test gets its cause fixed.** A sleep, a retry until green, or a
+skip only hides it. Where the cause cannot be found, delete the test and say
+why in the request, so the gap is on the record rather than in the suite.
+
 ## Human prerequisites
 
 Run once, by a person. The start command fails until they are done.
