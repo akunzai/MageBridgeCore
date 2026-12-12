@@ -23,16 +23,16 @@ $app = Factory::getApplication();
 $template = $app->getTemplate();
 ```
 
-### Filesystem Classes (Joomla 4+)
+### Filesystem Classes
 
 ```php
-// ✅ Correct
-use Joomla\CMS\Filesystem\File;
-use Joomla\CMS\Filesystem\Folder;
-
-// ❌ Wrong
 use Joomla\Filesystem\File;
+use Joomla\Filesystem\Folder;
 ```
+
+`Joomla\CMS\Filesystem` lives only in the backward-compatibility plugin in
+Joomla 6.0 and is removed in 7.0. The framework package lacks
+`File::exists()` / `Folder::exists()`: use `is_file()` / `is_dir()`.
 
 ### View Class Inheritance
 

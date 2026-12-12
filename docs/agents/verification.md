@@ -45,14 +45,14 @@ Run once, by a person. The start command fails until they are done.
 
 ## Ports
 
-Traefik binds host ports `8080` (HTTP) and `8443` (HTTPS) on loopback (`127.0.0.1`), avoiding collisions with host-level services and rootless container engines (such as Podman). This stack is reached by hostname with port 8443 (`www.dev.localhost:8443`, `store.dev.localhost:8443`). The host resolves `*.dev.localhost` to loopback, so no `/etc/hosts` entry is required. **Only one agent runs the environment at a time**; the lock is `.devcontainer/.lock`.
+Traefik binds host ports `8080` (HTTP) and `8443` (HTTPS) on loopback (`127.0.0.1`), avoiding collisions with host-level services and rootless container engines (such as Podman). This stack is reached by hostname with port 8443 (`www.dev.localhost:8443`, `store.dev.localhost:8443`). The host resolves `*.dev.localhost` to loopback, so no `/etc/hosts` entry is required. **Only one agent runs the environment at a time.** Nothing enforces this: check `docker compose -f .devcontainer/compose.yml ps` shows it down before starting.
 
 ## Changes that need a deployed environment
 
-These cannot be verified locally. Open the request as a draft, let the
-pipeline deploy, then verify against CI:
+These cannot be verified locally. Open the request as a draft, run the
+workflow, then verify against CI:
 
-- Multi-version Joomla 5 & 6 matrix: tested automatically in GitHub Actions CI (`.github/workflows/e2e.yml`)
+- Multi-version Joomla 5 & 6 matrix: `.github/workflows/e2e.yml` runs on its own only for `e2e/**` changes; for any other change run `gh workflow run e2e.yml --ref <branch>` and cite that run
 - Live production Magento connections & payment gateways: live external services cannot run locally
 
 Evidence from that environment cites the pipeline or deployment id and
@@ -83,7 +83,7 @@ evidence that an integration is wired up.
 ## Not verified
 
 - Live third-party payment gateways and production Magento stores: covered by unit mocks and fixture data.
-- Full multi-version Joomla matrix (Joomla 5.4.8 + Joomla 6.1.3): verified in GitHub Actions CI (`.github/workflows/e2e.yml`).
+- Full multi-version Joomla matrix (versions in `.devcontainer/joomla/versions.json`): local runs cover one version; the CI run above covers both.
 
 A gap you could have closed is not a gap. Run the check whose dependency
 you have already seen running, and report a check you skipped as untried,
