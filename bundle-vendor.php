@@ -66,6 +66,11 @@ try {
     ));
 
     foreach ($selected as $name => $package) {
+        // rsync creates the last path component only
+        $vendorNameDir = dirname($workDir . '/vendor/' . $name);
+        if (!is_dir($vendorNameDir)) {
+            mkdir($vendorNameDir, 0o777, true);
+        }
         run(['rsync', '-a', '--exclude=.git', $sourceDir . '/' . $name . '/', $workDir . '/vendor/' . $name . '/']);
     }
 
