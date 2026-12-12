@@ -95,7 +95,7 @@ With neither evidence nor mitigation, say so and keep the request a draft.
 - **Product logic**: `joomla/**`, `magento/**`. A change here lands with its tests in the
   same request.
 - **Exempt**: `docs/**`, `.devcontainer/**`, `.github/**`, `tests/**`, `manifest.xml`,
-  `bundle.sh`, `bundle.php`, markdown files, scripts, and
+  `bundle.sh`, `bundle.php`, `bundle-vendor.php`, markdown files, scripts, and
   dependency bumps with no behaviour change.
 - **Structurally untestable** code — configuration classes, all-static
   factories — is declared in the description, naming what covers it instead.

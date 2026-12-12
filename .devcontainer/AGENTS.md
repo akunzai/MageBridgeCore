@@ -17,7 +17,7 @@ docker compose -f .devcontainer/compose.yml exec -w /workspace joomla <command>
 .devcontainer/joomla/install.sh
 ```
 
-Bundling copies production packages only (`brick`, `laminas`, `nikic`, `psr`); dev tooling (PHPStan, PHPUnit) stays on the host vendor tree.
+Bundling copies the component's runtime packages only (`laminas/laminas-json-server` and its dependencies, selected by `bundle-vendor.php`) with an autoloader generated for them; dev tooling (PHPStan, PHPUnit) stays on the host vendor tree.
 
 ## Live-sync (volume ≠ runtime)
 
