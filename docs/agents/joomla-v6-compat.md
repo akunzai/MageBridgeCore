@@ -1,12 +1,12 @@
 # Joomla v6 Compatibility (PathHelper Pattern)
 
-## Removed Constants in Joomla v6
+## Path constants in Joomla v6
 
-In Joomla v6, the following constants have been removed:
-
-- `JPATH_SITE`, `JPATH_ADMINISTRATOR`, `JPATH_BASE`, `JPATH_COMPONENT`
-- `JPATH_PLUGINS`, `JPATH_MODULES`, `JPATH_TEMPLATES`, `JPATH_LIBRARIES`
-- `JPATH_PLATFORM`, `JPATH_THEMES`, `JPATH_MEDIA`
+Joomla 6.0 removed only `JPATH_PLATFORM`; guard entry points with `_JEXEC`.
+`JPATH_SITE`, `JPATH_ADMINISTRATOR`, `JPATH_BASE`, `JPATH_PLUGINS` and the
+other path constants remain (see the 6.2 [path constants](https://manual.joomla.org/docs/general-concepts/path-constants/)).
+`JPATH_COMPONENT`, `JPATH_COMPONENT_ADMINISTRATOR` and `JPATH_COMPONENT_SITE`
+are deprecated for removal in Joomla 7, so prefer `PathHelper` for those.
 
 Reference: <https://manual.joomla.org/migrations/54-60/removed-backward-incompatibility/>
 
@@ -35,9 +35,6 @@ $libPath = PathHelper::getLibrariesPath();       // JPATH_LIBRARIES
 $mediaPath = PathHelper::getMediaPath();         // JPATH_MEDIA
 $cachePath = PathHelper::getCachePath();         // config cache_path
 $logPath = PathHelper::getLogPath();             // config log_path
-
-// ❌ Wrong - Will break in Joomla v6
-$path = JPATH_SITE . '/components/com_magebridge';
 ```
 
 ## PathHelper Implementation Pattern
@@ -64,17 +61,6 @@ public static function getSitePath(): string
     // Last: Calculate relative path
     return realpath(__DIR__ . '/../../..');
 }
-```
-
-## Migration Pattern
-
-```php
-// Before (Joomla v5 only)
-$file = JPATH_SITE . '/templates/' . $template . '/file.php';
-
-// After (Joomla v5 & v6 compatible)
-use MageBridge\Component\MageBridge\Site\Helper\PathHelper;
-$file = PathHelper::getSitePath() . '/templates/' . $template . '/file.php';
 ```
 
 ## Still Valid in Joomla v6
