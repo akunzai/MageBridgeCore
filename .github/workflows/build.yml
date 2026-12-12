@@ -15,6 +15,7 @@ on:
       - '.php-cs-fixer.dist.php'
       - 'bundle.sh'
       - 'bundle.php'
+      - 'bundle-vendor.php'
       - 'manifest.xml'
       - '.github/workflows/build.yml'
   # Allow manually triggering the workflow.
@@ -55,6 +56,9 @@ jobs:
         run: composer install --prefer-dist --no-progress
       - name: Bundle extensions
         run: ./bundle.sh
+      - name: Load the bundled autoloader
+        # It must not require files of packages that are not bundled
+        run: php -r 'require "joomla/components/com_magebridge/vendor/autoload.php"; exit(class_exists(Laminas\Json\Server\Server::class) ? 0 : 1);'
       - name: Linting with PHP CS Fixer
         run: composer lint
       - name: PHPStan Static Analysis
