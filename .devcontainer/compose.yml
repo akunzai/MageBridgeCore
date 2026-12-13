@@ -128,6 +128,11 @@ services:
       - --entrypoints.websecure.http.tls=true
       - --providers.docker=true
       - --providers.docker.exposedByDefault=false
+      # Read only this project's containers. The Docker provider otherwise also
+      # loads the routers of every other stack on the engine, and a router of
+      # the same name (joomla, openmage) then collides with ours.
+      # https://doc.traefik.io/traefik/providers/docker/#constraints
+      - --providers.docker.constraints=Label(`com.docker.compose.project`,`${COMPOSE_PROJECT_NAME}`)
       - --providers.file.directory=/etc/traefik/dynamic/
     ports:
       - 127.0.0.1:8080:80
