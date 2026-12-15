@@ -181,16 +181,16 @@
         },
         {
             "name": "laminas/laminas-http",
-            "version": "2.23.1",
+            "version": "2.23.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-http.git",
-                "reference": "9462fc84330d25b23383823831380abb33907fdd"
+                "reference": "d593d9ea37a270355f56f17b19b5ce09de224eff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-http/zipball/9462fc84330d25b23383823831380abb33907fdd",
-                "reference": "9462fc84330d25b23383823831380abb33907fdd",
+                "url": "https://api.github.com/repos/laminas/laminas-http/zipball/d593d9ea37a270355f56f17b19b5ce09de224eff",
+                "reference": "d593d9ea37a270355f56f17b19b5ce09de224eff",
                 "shasum": ""
             },
             "require": {
@@ -242,7 +242,7 @@
                     "type": "custom"
                 }
             ],
-            "time": "2025-12-05T11:02:08+00:00"
+            "time": "2026-12-11T15:09:34+00:00"
         },
         {
             "name": "laminas/laminas-json-server",
@@ -2089,16 +2089,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "8.7.0",
+            "version": "8.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "a3ffebc7223679af42c81b7047ae660e854540cc"
+                "reference": "5335371468236d720111906179d3c8e5d4dfad36"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/a3ffebc7223679af42c81b7047ae660e854540cc",
-                "reference": "a3ffebc7223679af42c81b7047ae660e854540cc",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/5335371468236d720111906179d3c8e5d4dfad36",
+                "reference": "5335371468236d720111906179d3c8e5d4dfad36",
                 "shasum": ""
             },
             "require": {
@@ -2196,7 +2196,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/8.7.0"
+                "source": "https://github.com/guzzle/guzzle/tree/8.7.1"
             },
             "funding": [
                 {
@@ -2212,7 +2212,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T17:25:11+00:00"
+            "time": "2026-12-15T22:38:25+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -2300,16 +2300,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "3.6.1",
+            "version": "3.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "6f23394b2526b93712bd77d2036243304c90beaa"
+                "reference": "508025c8526a1b38b6a00e2323e574aeab168e48"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/6f23394b2526b93712bd77d2036243304c90beaa",
-                "reference": "6f23394b2526b93712bd77d2036243304c90beaa",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/508025c8526a1b38b6a00e2323e574aeab168e48",
+                "reference": "508025c8526a1b38b6a00e2323e574aeab168e48",
                 "shasum": ""
             },
             "require": {
@@ -2401,7 +2401,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/3.6.1"
+                "source": "https://github.com/guzzle/psr7/tree/3.6.2"
             },
             "funding": [
                 {
@@ -2417,7 +2417,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-06T00:13:29+00:00"
+            "time": "2026-12-15T23:17:36+00:00"
         },
         {
             "name": "illuminate/collections",
@@ -3027,16 +3027,16 @@
         },
         {
             "name": "laminas/laminas-session",
-            "version": "2.28.0",
+            "version": "2.28.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-session.git",
-                "reference": "f9984a1eac0f83970762eee2d733fbb792fc2f72"
+                "reference": "6d8db9fe69d8ee2a45ceedab5d26ebd670e783ab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-session/zipball/f9984a1eac0f83970762eee2d733fbb792fc2f72",
-                "reference": "f9984a1eac0f83970762eee2d733fbb792fc2f72",
+                "url": "https://api.github.com/repos/laminas/laminas-session/zipball/6d8db9fe69d8ee2a45ceedab5d26ebd670e783ab",
+                "reference": "6d8db9fe69d8ee2a45ceedab5d26ebd670e783ab",
                 "shasum": ""
             },
             "require": {
@@ -3107,7 +3107,7 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-12-07T12:06:28+00:00"
+            "time": "2026-12-15T14:32:36+00:00"
         },
         {
             "name": "laminas/laminas-text",
@@ -3334,16 +3334,16 @@
         },
         {
             "name": "mklkj/tinymce-i18n",
-            "version": "26.12.7",
+            "version": "26.12.15",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mklkj/tinymce-i18n.git",
-                "reference": "228cac1c64aef41653b2ff54b1acc25300f4fd5c"
+                "reference": "fa750796c8630e8544d00c608797d3b9731e43cc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mklkj/tinymce-i18n/zipball/228cac1c64aef41653b2ff54b1acc25300f4fd5c",
-                "reference": "228cac1c64aef41653b2ff54b1acc25300f4fd5c",
+                "url": "https://api.github.com/repos/mklkj/tinymce-i18n/zipball/fa750796c8630e8544d00c608797d3b9731e43cc",
+                "reference": "fa750796c8630e8544d00c608797d3b9731e43cc",
                 "shasum": ""
             },
             "type": "library",
@@ -3366,22 +3366,22 @@
             ],
             "support": {
                 "issues": "https://github.com/mklkj/tinymce-i18n/issues",
-                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.12.7"
+                "source": "https://github.com/mklkj/tinymce-i18n/tree/26.12.15"
             },
-            "time": "2026-12-08T09:19:01+00:00"
+            "time": "2026-12-15T08:46:44+00:00"
         },
         {
             "name": "monolog/monolog",
-            "version": "3.13.0",
+            "version": "3.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Seldaek/monolog.git",
-                "reference": "1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac"
+                "reference": "e371dd283fca4d46506428fef72ba85f49b60530"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Seldaek/monolog/zipball/1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac",
-                "reference": "1f5f55bb4a9a230ff6d8a4ceccea31d10b0142ac",
+                "url": "https://api.github.com/repos/Seldaek/monolog/zipball/e371dd283fca4d46506428fef72ba85f49b60530",
+                "reference": "e371dd283fca4d46506428fef72ba85f49b60530",
                 "shasum": ""
             },
             "require": {
@@ -3394,7 +3394,7 @@
             "require-dev": {
                 "aws/aws-sdk-php": "^3.0",
                 "doctrine/couchdb": "~1.0@dev",
-                "elasticsearch/elasticsearch": "^7 || ^8",
+                "elasticsearch/elasticsearch": "^7 || ^8 || ^9",
                 "ext-json": "*",
                 "graylog2/gelf-php": "^1.4.2 || ^2.0",
                 "guzzlehttp/guzzle": "^7.4.5",
@@ -3406,10 +3406,10 @@
                 "phpstan/phpstan-deprecation-rules": "^2",
                 "phpstan/phpstan-strict-rules": "^2",
                 "phpunit/phpunit": "^10.5.17 || ^11.0.7",
-                "predis/predis": "^1.1 || ^2",
+                "predis/predis": "^1.1 || ^2 || ^3",
                 "psr/clock": "^1.0",
                 "rollbar/rollbar": "^4.0",
-                "ruflin/elastica": "^7 || ^8",
+                "ruflin/elastica": "^7 || ^8 || ^9",
                 "symfony/mailer": "^5.4 || ^6",
                 "symfony/mime": "^5.4 || ^6"
             },
@@ -3461,7 +3461,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Seldaek/monolog/issues",
-                "source": "https://github.com/Seldaek/monolog/tree/3.13.0"
+                "source": "https://github.com/Seldaek/monolog/tree/3.14.0"
             },
             "funding": [
                 {
@@ -3473,7 +3473,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-16T10:43:05+00:00"
+            "time": "2026-12-15T21:55:19+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -3701,16 +3701,16 @@
         },
         {
             "name": "nnnick/chartjs",
-            "version": "v4.6.2",
+            "version": "v4.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/chartjs/Chart.js.git",
-                "reference": "281a6c07d504a7dab8831faae611e471fcd6d353"
+                "reference": "027cc91d6ef936d545bb4eb630aecf298240c02a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/chartjs/Chart.js/zipball/281a6c07d504a7dab8831faae611e471fcd6d353",
-                "reference": "281a6c07d504a7dab8831faae611e471fcd6d353",
+                "url": "https://api.github.com/repos/chartjs/Chart.js/zipball/027cc91d6ef936d545bb4eb630aecf298240c02a",
+                "reference": "027cc91d6ef936d545bb4eb630aecf298240c02a",
                 "shasum": ""
             },
             "require": {
@@ -3740,9 +3740,9 @@
             ],
             "support": {
                 "issues": "https://github.com/chartjs/Chart.js/issues",
-                "source": "https://github.com/chartjs/Chart.js/tree/v4.6.2"
+                "source": "https://github.com/chartjs/Chart.js/tree/v4.6.3"
             },
-            "time": "2026-11-23T19:17:10+00:00"
+            "time": "2026-12-06T18:04:11+00:00"
         },
         {
             "name": "openmage/composer-plugin",
@@ -3818,16 +3818,16 @@
         },
         {
             "name": "openmage/magento-lts",
-            "version": "v20.19.5",
+            "version": "v20.19.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/OpenMage/magento-lts.git",
-                "reference": "48fa25b97ed921383cade6f51dc76eab0e6b849c"
+                "reference": "ee2377afaac3d65e3a520725389fef92c10c5e97"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/OpenMage/magento-lts/zipball/48fa25b97ed921383cade6f51dc76eab0e6b849c",
-                "reference": "48fa25b97ed921383cade6f51dc76eab0e6b849c",
+                "url": "https://api.github.com/repos/OpenMage/magento-lts/zipball/ee2377afaac3d65e3a520725389fef92c10c5e97",
+                "reference": "ee2377afaac3d65e3a520725389fef92c10c5e97",
                 "shasum": ""
             },
             "require": {
@@ -3990,7 +3990,7 @@
             "homepage": "https://www.openmage.org/",
             "support": {
                 "issues": "https://github.com/OpenMage/magento-lts/issues",
-                "source": "https://github.com/OpenMage/magento-lts/tree/v20.19.5"
+                "source": "https://github.com/OpenMage/magento-lts/tree/v20.19.6"
             },
             "funding": [
                 {
@@ -3998,7 +3998,7 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-12-10T13:58:26+00:00"
+            "time": "2026-12-15T17:27:58+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -7197,16 +7197,16 @@
         },
         {
             "name": "seld/jsonlint",
-            "version": "1.12.3",
+            "version": "1.12.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Seldaek/jsonlint.git",
-                "reference": "fc858de620c8c84bcd0aa8ff55b0cc228878f652"
+                "reference": "3a4a635a6a98b3283d818f7b91105a33d7d5c5fe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Seldaek/jsonlint/zipball/fc858de620c8c84bcd0aa8ff55b0cc228878f652",
-                "reference": "fc858de620c8c84bcd0aa8ff55b0cc228878f652",
+                "url": "https://api.github.com/repos/Seldaek/jsonlint/zipball/3a4a635a6a98b3283d818f7b91105a33d7d5c5fe",
+                "reference": "3a4a635a6a98b3283d818f7b91105a33d7d5c5fe",
                 "shasum": ""
             },
             "require": {
@@ -7245,7 +7245,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Seldaek/jsonlint/issues",
-                "source": "https://github.com/Seldaek/jsonlint/tree/1.12.3"
+                "source": "https://github.com/Seldaek/jsonlint/tree/1.12.4"
             },
             "funding": [
                 {
@@ -7253,7 +7253,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-07T10:30:42+00:00"
+            "time": "2026-12-15T21:46:30+00:00"
         },
         {
             "name": "shardj/zf1-future",
