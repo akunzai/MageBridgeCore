@@ -17,7 +17,7 @@
 <?php
 $_product = $this->getProduct();
 $_helper = $this->helper('catalog/output');
-$_label = $this->htmlEscape($this->getImageLabel());
+$_label = $this->escapeHtml($this->getImageLabel());
 
 $_image_class = Mage::helper('magebridgetheme/theme')->getProductImageClass();
 $_image_rel = Mage::helper('magebridgetheme/theme')->getProductImageRelation();
@@ -39,7 +39,7 @@ $_thumb_width = $_thumb_size;
     <h2><?php echo $this->__('More Views') ?></h2>
     <ul>
     <?php foreach ($this->getGalleryImages() as $_image): ?>
-        <?php $_image_label = $this->htmlEscape($_image->getLabel()); ?>
+        <?php $_image_label = $this->escapeHtml($_image->getLabel()); ?>
         <?php $_thumb_destination = $this->helper('catalog/image')->init($_product, 'image', $_image->getFile()); ?>
         <?php if($_image_max_size > 0) $_thumb_destination = $_thumb_destination->resize($_image_max_size); ?>
         <li>
