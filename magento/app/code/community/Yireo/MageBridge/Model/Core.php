@@ -1215,8 +1215,11 @@ class Yireo_MageBridge_Model_Core
             $customerSession = Mage::getModel('customer/session');
             /** @var Mage_Core_Model_Session $coreSession */
             $coreSession = Mage::getSingleton('core/session');
-            header('X-MageBridge-Customer: ' . $customerSession->getCustomer()->getEmail());
-            header('X-MageBridge-Form-Key: ' . $coreSession->getFormKey());
+            // Headers cannot be added once output was sent; OpenMage throws on the resulting warning in developer mode
+            if (!headers_sent()) {
+                header('X-MageBridge-Customer: ' . $customerSession->getCustomer()->getEmail());
+                header('X-MageBridge-Form-Key: ' . $coreSession->getFormKey());
+            }
             // Note: Do not use the Magento API for this, because it is not used by magebridge.class.php > output
 
             yireo_benchmark('MB_Core::getFrontController() - end');
