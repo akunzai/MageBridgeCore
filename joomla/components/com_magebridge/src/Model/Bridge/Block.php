@@ -6,6 +6,7 @@ namespace MageBridge\Component\MageBridge\Site\Model\Bridge;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Event\Content\ContentPrepareEvent;
 use Joomla\CMS\Event\GenericEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\PluginHelper;
@@ -79,10 +80,10 @@ final class Block extends Segment
             }
 
             // Dispatch onContentPrepare event using modern Joomla 5 event system
-            $event = new GenericEvent('onContentPrepare', [
+            $event = new ContentPrepareEvent('onContentPrepare', [
                 'context' => 'com_magebridge.block',
-                'item' => &$item,
-                'params' => &$item->params,
+                'subject' => $item,
+                'params' => $item->params,
                 'page' => 0,
             ]);
             $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);

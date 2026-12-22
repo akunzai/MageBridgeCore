@@ -6,6 +6,7 @@ namespace MageBridge\Plugin\Content\MageBridge\Extension;
 
 defined('_JEXEC') or die;
 
+use Joomla\CMS\Event\Content\ContentPrepareEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Event\DispatcherAwareInterface;
@@ -46,19 +47,16 @@ class ContentPlugin extends CMSPlugin implements SubscriberInterface, Dispatcher
     /**
      * Event onContentPrepare.
      *
-     * @param string $context
-     * @param object $row
-     * @param \Joomla\Registry\Registry $params
-     * @param mixed $page
-     *
-     * @return bool
+     * Joomla passes a single event object to subscribed handlers.
      */
-    public function onContentPrepare($context, $row, $params, $page)
+    public function onContentPrepare(ContentPrepareEvent $event): void
     {
         // Do not continue if not enabled
         if (!$this->isEnabled()) {
-            return false;
+            return;
         }
+
+        $row = $event->getItem();
 
         // Check for Magento CMS-tags
         if (!empty($row->text) && preg_match('/{{([^}]+)}}/', $row->text)) {
@@ -76,8 +74,6 @@ class ContentPlugin extends CMSPlugin implements SubscriberInterface, Dispatcher
             // Replace the tags
             $row->text = $this->replaceTags($row->text);
         }
-
-        return true;
     }
 
     /**
