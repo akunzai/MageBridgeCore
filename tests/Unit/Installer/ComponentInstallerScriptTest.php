@@ -62,6 +62,42 @@ final class ComponentInstallerScriptTest extends TestCase
         $this->assertFileExists($this->dir . '/magebridge.xml');
     }
 
+    /**
+     * The update runs while the old manifest still hides the namespace, so the component classes do not exist yet.
+     */
+    public function testScriptDoesNotUseComponentClasses(): void
+    {
+        $source = file_get_contents(dirname(__DIR__, 3) . '/joomla/administrator/components/com_magebridge/script.magebridge.php');
+
+        $this->assertIsString($source);
+        $this->assertStringNotContainsString('use MageBridge\\', $source);
+    }
+
+    public function testBundlePutsTheScriptNextToTheManifest(): void
+    {
+        file_put_contents($this->dir . '/com_demo.xml', '<extension type="component"><scriptfile>script.demo.php</scriptfile><files folder="site"><filename>demo.php</filename></files><administration><files folder="admin"><filename>script.demo.php</filename></files></administration></extension>');
+        mkdir($this->dir . '/site');
+        mkdir($this->dir . '/admin');
+        file_put_contents($this->dir . '/site/demo.php', '<?php');
+        file_put_contents($this->dir . '/admin/script.demo.php', '<?php');
+
+        exec(implode(' ', array_map('escapeshellarg', [PHP_BINARY, dirname(__DIR__, 3) . '/bundle.php', $this->dir . '/com_demo.xml', $this->dir . '/demo.zip'])), $output, $exitCode);
+
+        foreach (['/site/demo.php', '/admin/script.demo.php'] as $file) {
+            unlink($this->dir . $file);
+        }
+        rmdir($this->dir . '/site');
+        rmdir($this->dir . '/admin');
+
+        $this->assertSame(0, $exitCode, implode("\n", $output));
+
+        $zip = new \ZipArchive();
+        $this->assertTrue($zip->open($this->dir . '/demo.zip'));
+        $this->assertNotFalse($zip->locateName('/com_demo.xml'));
+        $this->assertNotFalse($zip->locateName('/script.demo.php'));
+        $zip->close();
+    }
+
     public function testDoesNothingWithoutALegacyManifest(): void
     {
         file_put_contents($this->dir . '/com_magebridge.xml', '<extension/>');
