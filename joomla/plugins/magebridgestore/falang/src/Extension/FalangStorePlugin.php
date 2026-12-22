@@ -26,8 +26,12 @@ class FalangStorePlugin extends CMSPlugin implements SubscriberInterface
 {
     /**
      * Database object.
+     *
+     * Left untyped: the CMSPlugin constructor reads this property before the constructor below assigns it.
+     *
+     * @var DatabaseInterface
      */
-    protected DatabaseInterface $db;
+    protected $db;
 
     /**
      * Application object.
