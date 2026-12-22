@@ -7,6 +7,7 @@
     <version>3.1.3</version>
     <packagename>magebridge</packagename>
 
+    <!-- Each id must equal the installed element (no plg_/tpl_/lib_ prefix), or Joomla cannot remove it with the package -->
     <files folder="packages">
         <file type="component" id="com_magebridge">com_magebridge.zip</file>
         <file type="module" id="mod_magebridge_block" client="site">mod_magebridge_block.zip</file>
@@ -18,24 +19,24 @@
         <file type="module" id="mod_magebridge_progress" client="site">mod_magebridge_progress.zip</file>
         <file type="module" id="mod_magebridge_switcher" client="site">mod_magebridge_switcher.zip</file>
         <file type="module" id="mod_magebridge_widget" client="site">mod_magebridge_widget.zip</file>
-        <file type="plugin" id="plg_authentication_magebridge" group="authentication">plg_authentication_magebridge.zip</file>
-        <file type="plugin" id="plg_community_magebridge" group="community">plg_community_magebridge.zip</file>
-        <file type="plugin" id="plg_content_magebridge" group="content">plg_content_magebridge.zip</file>
-        <file type="plugin" id="plg_finder_magebridge" group="finder">plg_finder_magebridge.zip</file>
-        <file type="plugin" id="plg_magebridge_magebridge" group="magebridge">plg_magebridge_magebridge.zip</file>
-        <file type="plugin" id="plg_magebridgestore_falang" group="magebridgestore">plg_magebridgestore_falang.zip</file>
-        <file type="plugin" id="plg_magebridgestore_joomla" group="magebridgestore">plg_magebridgestore_joomla.zip</file>
-        <file type="plugin" id="plg_magento_magebridge" group="magento">plg_magento_magebridge.zip</file>
-        <file type="plugin" id="plg_search_magebridge" group="search">plg_search_magebridge.zip</file>
-        <file type="plugin" id="plg_system_magebridge" group="system">plg_system_magebridge.zip</file>
-        <file type="plugin" id="plg_system_magebridgepositions" group="system">plg_system_magebridgepositions.zip</file>
-        <file type="plugin" id="plg_system_magebridgepre" group="system">plg_system_magebridgepre.zip</file>
-        <file type="plugin" id="plg_system_magebridgert" group="system">plg_system_magebridgert.zip</file>
-        <file type="plugin" id="plg_system_magebridget3" group="system">plg_system_magebridget3.zip</file>
-        <file type="plugin" id="plg_user_magebridge" group="user">plg_user_magebridge.zip</file>
-        <file type="plugin" id="plg_user_magebridgefirstlast" group="user">plg_user_magebridgefirstlast.zip</file>
-        <file type="template" id="tpl_magebridge_root" client="site">tpl_magebridge_root.zip</file>
-        <file type="library" id="lib_yireo">lib_yireo.zip</file>
+        <file type="plugin" id="magebridge" group="authentication">plg_authentication_magebridge.zip</file>
+        <file type="plugin" id="magebridge" group="community">plg_community_magebridge.zip</file>
+        <file type="plugin" id="magebridge" group="content">plg_content_magebridge.zip</file>
+        <file type="plugin" id="magebridge" group="finder">plg_finder_magebridge.zip</file>
+        <file type="plugin" id="magebridge" group="magebridge">plg_magebridge_magebridge.zip</file>
+        <file type="plugin" id="falang" group="magebridgestore">plg_magebridgestore_falang.zip</file>
+        <file type="plugin" id="joomla" group="magebridgestore">plg_magebridgestore_joomla.zip</file>
+        <file type="plugin" id="magebridge" group="magento">plg_magento_magebridge.zip</file>
+        <file type="plugin" id="magebridge" group="search">plg_search_magebridge.zip</file>
+        <file type="plugin" id="magebridge" group="system">plg_system_magebridge.zip</file>
+        <file type="plugin" id="magebridgepositions" group="system">plg_system_magebridgepositions.zip</file>
+        <file type="plugin" id="magebridgepre" group="system">plg_system_magebridgepre.zip</file>
+        <file type="plugin" id="magebridgert" group="system">plg_system_magebridgert.zip</file>
+        <file type="plugin" id="magebridget3" group="system">plg_system_magebridget3.zip</file>
+        <file type="plugin" id="magebridge" group="user">plg_user_magebridge.zip</file>
+        <file type="plugin" id="magebridgefirstlast" group="user">plg_user_magebridgefirstlast.zip</file>
+        <file type="template" id="magebridge_root" client="site">tpl_magebridge_root.zip</file>
+        <file type="library" id="yireo">lib_yireo.zip</file>
     </files>
 
     <updateservers>

@@ -73,6 +73,24 @@ final class ComponentInstallerScriptTest extends TestCase
         $this->assertStringNotContainsString('use MageBridge\\', $source);
     }
 
+    public function testUninstallLeavesTheOtherExtensionsToThePackage(): void
+    {
+        $adapter = new class () {
+            public function getParent(): object
+            {
+                return new class () {
+                    public function isPackageUninstall(): bool
+                    {
+                        return true;
+                    }
+                };
+            }
+        };
+
+        // Reaching the database would fail here, because the unit suite does not load Joomla
+        $this->assertTrue((new \com_magebridgeInstallerScript())->postflight('uninstall', $adapter));
+    }
+
     public function testBundlePutsTheScriptNextToTheManifest(): void
     {
         file_put_contents($this->dir . '/com_demo.xml', '<extension type="component"><scriptfile>script.demo.php</scriptfile><files folder="site"><filename>demo.php</filename></files><administration><files folder="admin"><filename>script.demo.php</filename></files></administration></extension>');
