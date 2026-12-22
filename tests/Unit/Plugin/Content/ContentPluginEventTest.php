@@ -16,6 +16,7 @@ use PHPUnit\Framework\TestCase;
 final class ContentPluginEventTest extends TestCase
 {
     private const PLUGIN = '/joomla/plugins/content/magebridge/src/Extension/ContentPlugin.php';
+    private const BLOCK = '/joomla/components/com_magebridge/src/Model/Bridge/Block.php';
 
     public function testOnContentPrepareTakesOnlyTheEventObject(): void
     {
@@ -38,9 +39,22 @@ final class ContentPluginEventTest extends TestCase
         }
     }
 
-    private function source(): string
+    /**
+     * Block content is the bridge's own source of this event; any other event class fails the handler's type.
+     */
+    public function testBlockDispatchesTheEventTheHandlerAccepts(): void
     {
-        $source = file_get_contents(dirname(__DIR__, 4) . self::PLUGIN);
+        $source = $this->source(self::BLOCK);
+
+        $this->assertSame(1, preg_match("/new\s+(\w+)\('onContentPrepare',\s*\[(.*?)\]\)/s", $source, $matches));
+        $this->assertSame('ContentPrepareEvent', $matches[1]);
+        $this->assertStringContainsString('\'subject\' => $item', $matches[2]);
+        $this->assertStringContainsString('use Joomla\CMS\Event\Content\ContentPrepareEvent;', $source);
+    }
+
+    private function source(string $path = self::PLUGIN): string
+    {
+        $source = file_get_contents(dirname(__DIR__, 4) . $path);
         $this->assertIsString($source);
 
         return $source;
