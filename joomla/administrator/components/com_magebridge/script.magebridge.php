@@ -46,8 +46,37 @@ if (class_exists('com_magebridgeInstallerScript') == false) {
         /**
          * Method run when updating MageBridge.
          */
+        /**
+         * Remove a manifest left by a release that predates the namespaced component.
+         *
+         * Joomla builds its namespace map from <name>.xml and only falls back to com_<name>.xml. An old
+         * magebridge.xml without a namespace therefore hides the current manifest, and the component classes
+         * cannot be autoloaded.
+         */
+        public static function removeStaleManifest(string $componentDir): bool
+        {
+            $legacy = $componentDir . '/magebridge.xml';
+
+            if (!is_file($legacy) || !is_file($componentDir . '/com_magebridge.xml')) {
+                return false;
+            }
+
+            $xml = @simplexml_load_file($legacy);
+
+            if ($xml !== false && (string) $xml->namespace !== '') {
+                return false;
+            }
+
+            return @unlink($legacy);
+        }
+
         public function doUpdate()
         {
+            // Drop the old manifest and let Joomla rebuild its namespace map on the next request
+            if (self::removeStaleManifest(JPATH_ADMINISTRATOR . '/components/com_magebridge')) {
+                @unlink(JPATH_CACHE . '/autoload_psr4.php');
+            }
+
             // Initialize important variables
             $db = Factory::getContainer()->get(DatabaseInterface::class);
 

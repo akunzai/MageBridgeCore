@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MageBridge\Tests\Unit\Installer;
+
+use PHPUnit\Framework\TestCase;
+
+$magebridgeInstallerScript = dirname(__DIR__, 3) . '/joomla/administrator/components/com_magebridge/script.magebridge.php';
+
+if (!class_exists('com_magebridgeInstallerScript', false)) {
+    require_once $magebridgeInstallerScript;
+}
+
+/**
+ * Joomla builds its namespace map from <name>.xml and only falls back to com_<name>.xml. An install that
+ * predates the namespaced component keeps a magebridge.xml without a namespace, which hides the new manifest.
+ */
+final class ComponentInstallerScriptTest extends TestCase
+{
+    private string $dir;
+
+    protected function setUp(): void
+    {
+        $this->dir = sys_get_temp_dir() . '/magebridge-manifest-' . bin2hex(random_bytes(4));
+        mkdir($this->dir);
+    }
+
+    protected function tearDown(): void
+    {
+        foreach (glob($this->dir . '/*') ?: [] as $file) {
+            unlink($file);
+        }
+
+        rmdir($this->dir);
+    }
+
+    public function testRemovesLegacyManifestWithoutNamespace(): void
+    {
+        file_put_contents($this->dir . '/magebridge.xml', '<extension><version>1.9.5456</version></extension>');
+        file_put_contents($this->dir . '/com_magebridge.xml', '<extension><namespace path="src">MageBridge\Component\MageBridge</namespace></extension>');
+
+        $this->assertTrue(\com_magebridgeInstallerScript::removeStaleManifest($this->dir));
+        $this->assertFileDoesNotExist($this->dir . '/magebridge.xml');
+        $this->assertFileExists($this->dir . '/com_magebridge.xml');
+    }
+
+    public function testKeepsLegacyManifestThatDeclaresANamespace(): void
+    {
+        file_put_contents($this->dir . '/magebridge.xml', '<extension><namespace path="src">MageBridge\Component\MageBridge</namespace></extension>');
+        file_put_contents($this->dir . '/com_magebridge.xml', '<extension/>');
+
+        $this->assertFalse(\com_magebridgeInstallerScript::removeStaleManifest($this->dir));
+        $this->assertFileExists($this->dir . '/magebridge.xml');
+    }
+
+    public function testKeepsLegacyManifestWhenTheNewOneIsMissing(): void
+    {
+        file_put_contents($this->dir . '/magebridge.xml', '<extension><version>1.9.5456</version></extension>');
+
+        $this->assertFalse(\com_magebridgeInstallerScript::removeStaleManifest($this->dir));
+        $this->assertFileExists($this->dir . '/magebridge.xml');
+    }
+
+    public function testDoesNothingWithoutALegacyManifest(): void
+    {
+        file_put_contents($this->dir . '/com_magebridge.xml', '<extension/>');
+
+        $this->assertFalse(\com_magebridgeInstallerScript::removeStaleManifest($this->dir));
+    }
+}
