@@ -35,7 +35,7 @@ if (class_exists('com_magebridgeInstallerScript') == false) {
                     return self::doInstall();
 
                 case 'uninstall':
-                    return self::doUninstall();
+                    return self::doUninstall($installer);
 
                 case 'update':
                     return self::doUpdate();
@@ -104,38 +104,34 @@ if (class_exists('com_magebridgeInstallerScript') == false) {
 
         /**
          * Method run when uninstalling MageBridge.
+         *
+         * Removing only the component also removes the modules and plugins that depend on it. When the whole
+         * package is removed, Joomla removes them itself.
          */
-        public function doUninstall()
+        public function doUninstall($adapter)
         {
-            // Initialize the Joomla! installer
-            $installer = Installer::getInstance();
-
-            // Select all MageBridge modules and remove them
-            $db = Factory::getContainer()->get(DatabaseInterface::class);
-            $query = "SELECT `id`,`client_id` FROM #__modules WHERE `module` LIKE 'mod_magebridge%'";
-            $db->setQuery($query);
-            $rows = $db->loadObjectList();
-            if (!empty($rows)) {
-                foreach ($rows as $row) {
-                    // @phpstan-ignore-next-line
-                    $installer->uninstall('module', $row->id, $row->client_id);
-                }
+            if ($adapter->getParent()->isPackageUninstall()) {
+                return true;
             }
 
-            // Select all MageBridge plugins and remove them
             $db = Factory::getContainer()->get(DatabaseInterface::class);
-            $query = "SELECT `id`,`client_id` FROM #__plugins WHERE `element` LIKE 'magebridge%' OR `folder` = 'magento'";
-            $db->setQuery($query);
-            $rows = $db->loadObjectList();
-            if (!empty($rows)) {
-                foreach ($rows as $row) {
-                    // @phpstan-ignore-next-line
-                    $installer->uninstall('plugin', $row->id, $row->client_id);
-                }
+            $db->setQuery(
+                "SELECT `extension_id`, `type` FROM `#__extensions`"
+                . " WHERE (`type` = 'module' AND `element` LIKE 'mod\\_magebridge%')"
+                . " OR (`type` = 'plugin' AND `element` LIKE 'magebridge%')"
+                . " OR (`type` = 'plugin' AND `folder` = 'magebridgestore' AND `element` IN ('falang', 'joomla'))"
+            );
+
+            $result = true;
+
+            foreach ($db->loadObjectList() as $row) {
+                // The installer keeps per-extension state, so each removal needs its own instance
+                $installer = new Installer();
+                $installer->setDatabase($db);
+                $result = $installer->uninstall($row->type, (int) $row->extension_id) && $result;
             }
 
-            // Done
-            return true;
+            return $result;
         }
     }
 }
