@@ -2,7 +2,7 @@
 
 MageBridge Core is a Joomla 5/6 extension that bridges Joomla CMS with Magento/OpenMage.
 
-Use `mise install` for the toolchain. Composer scripts define the build and quality checks; `composer bundle` builds the distributable package.
+Use `mise install` for the toolchain. PHP and Composer run in a container through `bin/php` and `bin/composer`, which mise puts on the `PATH`, so the container engine must be running; where mise is not activated, call them as `bin/composer test`. Composer scripts define the build and quality checks; `composer bundle` builds the distributable package.
 
 ## Pointers
 
