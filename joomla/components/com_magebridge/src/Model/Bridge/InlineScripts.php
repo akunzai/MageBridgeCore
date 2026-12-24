@@ -14,11 +14,17 @@ final class InlineScripts
 {
     /**
      * @param array<mixed> $headers The header data of the bridge response
+     * @param int $disableJsAll The "disable_js_all" setting: 1 loads none of Magento's script files and
+     *                          2 only the listed ones, so what the inline scripts call may be missing
      *
      * @return string[]
      */
-    public static function fromHeaders(array $headers): array
+    public static function fromHeaders(array $headers, int $disableJsAll = 0): array
     {
+        if ($disableJsAll === 1 || $disableJsAll === 2) {
+            return [];
+        }
+
         $tags = [];
 
         foreach ((array) ($headers['custom'] ?? []) as $encoded) {

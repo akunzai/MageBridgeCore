@@ -35,11 +35,20 @@ final class InlineScriptsTest extends TestCase
         $this->assertSame([], InlineScripts::fromHeaders(['custom' => ['', false]]));
     }
 
+    public function testFollowsTheSettingThatDisablesMagentoScripts(): void
+    {
+        $headers = ['custom' => [self::encode('<script>new Translate([]);</script>')]];
+
+        $this->assertSame([], InlineScripts::fromHeaders($headers, 1));
+        $this->assertSame([], InlineScripts::fromHeaders($headers, 2));
+        $this->assertCount(1, InlineScripts::fromHeaders($headers, 3));
+    }
+
     public function testHeadersAddThemToTheDocument(): void
     {
         $source = (string) file_get_contents(dirname(__DIR__, 4) . '/joomla/components/com_magebridge/src/Model/Bridge/Headers.php');
 
-        $this->assertStringContainsString('InlineScripts::fromHeaders($headers)', $source);
+        $this->assertStringContainsString('InlineScripts::fromHeaders($headers, $disableJsAll)', $source);
     }
 
     private static function encode(string $value): string
