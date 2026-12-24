@@ -16,6 +16,8 @@ This is the repository for the MageBridge Open Core. It includes the main Joomla
 
 ## Getting Started
 
+The commands below need PHP and Composer on the host. To run them in a container instead, install [mise](https://mise.jdx.dev/) and Docker or Podman, then run `mise trust` and `mise install`.
+
 ```sh
 # install dependencies
 composer install --ignore-platform-reqs
