@@ -21,19 +21,24 @@ final class RawOutput
 
     /**
      * Whether the output carries bridge data, which is for Joomla only and never for the browser.
-     * Looked for anywhere: Magento can put it last, after a PHP notice.
+     * Looked for anywhere: Magento can put it last, after a PHP notice. The "meta" segment is matched with
+     * its type, because a plain "meta" key is common in the answers of other extensions.
      */
     public static function isBridgeData(string $headers, string $output): bool
     {
         return preg_match('#^Content-Type:\s*application/magebridge#mi', $headers) === 1
-            || preg_match('/"(?:meta|magento_session|magento_customer|api_key)"\s*:/', $output) === 1;
+            || preg_match('/"meta"\s*:\s*\{\s*"type"\s*:\s*"meta"|"magento_(?:session|customer)"\s*:/', $output) === 1;
     }
 
     /**
-     * Whether unrequested output can go to the browser as it is.
+     * Whether unrequested output can go to the browser as it is. An AJAX call may have an empty answer,
+     * such as search suggestions without a match.
      */
-    public static function isForBrowser(bool $isSite, string $headers, string $output): bool
+    public static function isForBrowser(bool $isStorefront, bool $isAjax, string $headers, string $output): bool
     {
-        return $isSite && $output !== '' && self::status($headers) === 200 && !self::isBridgeData($headers, $output);
+        return $isStorefront
+            && ($output !== '' || $isAjax)
+            && self::status($headers) === 200
+            && !self::isBridgeData($headers, $output);
     }
 }

@@ -84,6 +84,15 @@ final class Proxy extends AbstractProxy
         return false;
     }
 
+    /**
+     * Whether the page itself comes from Magento. Modules and plugins use the bridge on other pages too,
+     * and what Magento answers there must not replace the page.
+     */
+    protected function isStorefrontRequest(): bool
+    {
+        return $this->app->isClient('site') && $this->input->getCmd('option') === 'com_magebridge';
+    }
+
     protected function isContentTypeHtml(): bool
     {
         if (!empty($this->head['headers']) && preg_match('/Content-Type: (application|text)\/(xml|javascript|json|octetstream|pdf|x-pdf)/i', $this->head['headers'])) {
@@ -336,7 +345,7 @@ final class Proxy extends AbstractProxy
 
             // A configured direct-output URL may answer with any status, but never with bridge data
             if (($this->matchDirectOutputUrls() && !RawOutput::isBridgeData($headers, $output))
-                || RawOutput::isForBrowser($this->app->isClient('site'), $headers, $output)) {
+                || RawOutput::isForBrowser($this->isStorefrontRequest(), $this->bridge->isAjax(), $headers, $output)) {
                 $this->sendDirectOutputUrlResponse($output);
 
                 return true;

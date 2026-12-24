@@ -29,16 +29,24 @@ final class RawOutputTest extends TestCase
             'empty'                => [true, self::OK, '', false],
             'error status'         => [true, "HTTP/1.1 500 Internal Server Error\r\n\r\n", 'oops', false],
             'bridge data'          => [true, self::OK, '{"meta":{"type":"meta"}}', false],
-            'bridge data, not first' => [true, self::OK, 'Notice: x{"block":{},"meta" : {"data":{}}}', false],
+            'bridge data, not first' => [true, self::OK, 'Notice: x{"block":{},"meta" : {"type": "meta","data":{}}}', false],
             'customer data'        => [true, self::OK, '{"magento_customer":{"name":"x"}}', false],
+            'foreign meta key'     => [true, self::OK, '{"page":{"meta":{"total":3}}}', true],
+            'foreign API key'      => [true, self::OK, '<script>var c = {"api_key":"public"};</script>', true],
             'bridge content type'  => [true, "HTTP/1.1 200 OK\r\nContent-Type: application/magebridge\r\n\r\n", '[]', false],
         ];
     }
 
     #[DataProvider('outputs')]
-    public function testDecidesWhatReachesTheBrowser(bool $isSite, string $headers, string $output, bool $expected): void
+    public function testDecidesWhatReachesTheBrowser(bool $isStorefront, string $headers, string $output, bool $expected): void
     {
-        $this->assertSame($expected, RawOutput::isForBrowser($isSite, $headers, $output));
+        $this->assertSame($expected, RawOutput::isForBrowser($isStorefront, false, $headers, $output));
+    }
+
+    public function testAnAjaxAnswerMayBeEmpty(): void
+    {
+        $this->assertTrue(RawOutput::isForBrowser(true, true, self::OK, ''));
+        $this->assertFalse(RawOutput::isForBrowser(true, true, "HTTP/1.1 500 Internal Server Error\r\n\r\n", ''));
     }
 
     public function testAFailingBridgeAnswersWithAnErrorStatus(): void
@@ -53,6 +61,7 @@ final class RawOutputTest extends TestCase
         $source = (string) file_get_contents(dirname(__DIR__, 4) . '/joomla/components/com_magebridge/src/Model/Proxy/Proxy.php');
 
         $this->assertStringNotContainsString('sendDirectOutputUrlResponse($response);', $source);
-        $this->assertStringContainsString('RawOutput::isForBrowser(', $source);
+        $this->assertStringContainsString('RawOutput::isForBrowser($this->isStorefrontRequest(), ', $source);
+        $this->assertStringContainsString("\$this->input->getCmd('option') === 'com_magebridge'", $source);
     }
 }
