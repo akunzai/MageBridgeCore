@@ -20,6 +20,7 @@ use MageBridge\Component\MageBridge\Site\Helper\UrlHelper as MageBridgeUrlHelper
 use MageBridge\Component\MageBridge\Site\Library\MageBridge;
 use MageBridge\Component\MageBridge\Site\Model\BridgeModel;
 use MageBridge\Component\MageBridge\Site\Model\Bridge\Headers;
+use MageBridge\Component\MageBridge\Site\Model\Bridge\InlineScripts;
 use MageBridge\Component\MageBridge\Site\Model\ConfigModel;
 use Yireo\Helper\Helper;
 
@@ -65,8 +66,12 @@ final class TemplateHelper
             }
         }
 
+        $magentoHeaders = Headers::getInstance()->getResponseData();
+        $inlineScripts  = InlineScripts::fromHeaders(is_array($magentoHeaders) ? $magentoHeaders : []);
+
         foreach ($headers['custom'] as $index => $header) {
-            if (str_contains($header, $mageUrl)
+            if (in_array($header, $inlineScripts, true)
+                || str_contains($header, $mageUrl)
                 || str_contains($header, 'new Translate')
                 || str_contains($header, 'protoaculous')) {
                 unset($headers['custom'][$index]);

@@ -272,6 +272,13 @@ final class Headers extends Segment
             }
         }
 
+        // Custom tags are rendered after the script files, which the inline scripts depend on
+        $disableJsAll = (int) \MageBridge\Component\MageBridge\Administrator\Model\ConfigModel::load('disable_js_all');
+
+        foreach (InlineScripts::fromHeaders($headers, $disableJsAll) as $tag) {
+            $this->doc->addCustomTag($tag);
+        }
+
         return true;
     }
 
