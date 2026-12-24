@@ -249,9 +249,21 @@ final class Headers extends Segment
         return true;
     }
 
+    /**
+     * Whether "disable_js_mage" holds the "ALL" option, which the multi-select may store next to file names.
+     */
+    public static function disablesAllScripts(string $disabled): bool
+    {
+        return in_array('all', array_map('trim', explode(',', strtolower($disabled))), true);
+    }
+
     public function loadJs(array $headers): bool
     {
         if (!$this->allowSetHeaders()) {
+            return false;
+        }
+
+        if (self::disablesAllScripts((string) \MageBridge\Component\MageBridge\Administrator\Model\ConfigModel::load('disable_js_mage'))) {
             return false;
         }
 
@@ -273,9 +285,7 @@ final class Headers extends Segment
         }
 
         // Custom tags are rendered after the script files, which the inline scripts depend on
-        $disableJsAll = (int) \MageBridge\Component\MageBridge\Administrator\Model\ConfigModel::load('disable_js_all');
-
-        foreach (InlineScripts::fromHeaders($headers, $disableJsAll) as $tag) {
+        foreach (InlineScripts::fromHeaders($headers) as $tag) {
             $this->doc->addCustomTag($tag);
         }
 
@@ -355,15 +365,7 @@ final class Headers extends Segment
             $script['name'] = $this->convertToAbsoluteUrl($originalName, $scriptType);
         }
 
-        if ((int) \MageBridge\Component\MageBridge\Administrator\Model\ConfigModel::load('disable_js_all') === 1) {
-            return;
-        }
-
         if ($this->isDisabled('disable_js_mage', $originalName)) {
-            return;
-        }
-
-        if ((int) \MageBridge\Component\MageBridge\Administrator\Model\ConfigModel::load('disable_js_all') === 2 && !$this->isAllowedCustomJs($originalName)) {
             return;
         }
 
@@ -422,19 +424,6 @@ final class Headers extends Segment
         }
 
         $list = array_map('trim', explode(',', (string) $disabled));
-
-        return in_array($name, $list, true);
-    }
-
-    private function isAllowedCustomJs(string $name): bool
-    {
-        $customJs = \MageBridge\Component\MageBridge\Administrator\Model\ConfigModel::load('disable_js_custom');
-
-        if (empty($customJs)) {
-            return false;
-        }
-
-        $list = array_map('trim', explode(',', (string) $customJs));
 
         return in_array($name, $list, true);
     }

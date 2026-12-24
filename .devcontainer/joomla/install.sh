@@ -157,6 +157,7 @@ if dc_exec joomla test -f /var/www/html/cli/joomla.php; then
   " 2>/dev/null || true
 
   # Now insert/update configuration values
+  # disable_js_all: the stack must run the product default (set, so that existing databases are corrected)
   joomla_mysql -e "
     INSERT INTO ${JOOMLA_DB_PREFIX}magebridge_config (name, value) VALUES
       ('host', '${MAGEBRIDGE_HOST}'),
@@ -175,7 +176,7 @@ if dc_exec joomla test -f /var/www/html/cli/joomla.php; then
       ('debug_log', 'both'),
       ('api_widgets', '1'),
       ('load_stores', '1'),
-      ('disable_js_all', '0'),
+      ('disable_js_all', '1'),
       ('enable_sso', '1'),
       ('bridge_cookie_all', '1')
     ON DUPLICATE KEY UPDATE value = VALUES(value);
