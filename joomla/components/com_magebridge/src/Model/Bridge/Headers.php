@@ -272,6 +272,11 @@ final class Headers extends Segment
             }
         }
 
+        // Custom tags are rendered after the script files, which the inline scripts depend on
+        foreach (InlineScripts::fromHeaders($headers) as $tag) {
+            $this->doc->addCustomTag($tag);
+        }
+
         return true;
     }
 
