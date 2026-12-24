@@ -147,6 +147,15 @@ try {
 }
 
 // Run the bridge
-$magebridge->run();
+try {
+    $magebridge->run();
+} catch (Throwable $e) {
+    // Joomla passes Magento's own output to the browser only for HTTP 200, so an error page must not carry it
+    if (!headers_sent()) {
+        http_response_code(500);
+    }
+
+    throw $e;
+}
 
 // End
