@@ -40,7 +40,7 @@ why in the request, so the gap is on the record rather than in the suite.
 
 Run once, by a person. The start command fails until they are done.
 
-- [ ] Install a container engine and start it: `bin/php` and `bin/composer` run PHP and Composer in it (`CONTAINER_ENGINE=podman` for Podman)
+- [ ] Install a container engine and start it: `bin/php` and `bin/composer` run PHP and Composer in it (the engine of `CONTAINER_COMPOSE`, else Docker)
 - [ ] Install toolchain: `mise install` (Bun, and `bin/` on the `PATH`)
 - [ ] Generate dev-stack TLS materials without `sudo`: `.devcontainer/generate-certs.sh .secrets` (trusting the CA in a browser is in `.devcontainer/README.md`; `*.dev.localhost` needs no `/etc/hosts` entry)
 
