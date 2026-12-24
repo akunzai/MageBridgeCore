@@ -41,6 +41,13 @@ final class RawOutputTest extends TestCase
         $this->assertSame($expected, RawOutput::isForBrowser($isSite, $headers, $output));
     }
 
+    public function testAFailingBridgeAnswersWithAnErrorStatus(): void
+    {
+        $source = (string) file_get_contents(dirname(__DIR__, 4) . '/magento/magebridge.php');
+
+        $this->assertMatchesRegularExpression('/catch \(Throwable \$e\) \{.*?http_response_code\(500\);.*?throw \$e;/s', $source);
+    }
+
     public function testProxySendsTheUndecodedOutput(): void
     {
         $source = (string) file_get_contents(dirname(__DIR__, 4) . '/joomla/components/com_magebridge/src/Model/Proxy/Proxy.php');
