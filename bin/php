@@ -3,14 +3,17 @@
 # Run PHP in a container, so that the host needs a container engine only.
 # bin/composer is the same script under another name; mise puts bin/ on the PATH.
 #
-#   CONTAINER_ENGINE   docker (default) or podman
+#   CONTAINER_ENGINE   docker or podman; without it the engine of CONTAINER_COMPOSE
+#                      ("podman compose"), or docker
 
 set -euo pipefail
 
 command=$(basename "$0")
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 context=$root/.devcontainer/php
-engine=${CONTAINER_ENGINE:-docker}
+compose=${CONTAINER_COMPOSE:-docker}
+compose=${compose%% *}
+engine=${CONTAINER_ENGINE:-${compose%-compose}}
 
 if ! "$engine" version >/dev/null 2>&1; then
   echo "$command runs in a container, and '$engine' does not answer. Start it, or set CONTAINER_ENGINE." >&2
