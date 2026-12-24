@@ -97,6 +97,12 @@ final class Proxy extends AbstractProxy
     {
         $this->spoofHeaders($response);
 
+        $status = RawOutput::status((string) ($this->head['headers'] ?? ''));
+
+        if ($status >= 400) {
+            http_response_code($status);
+        }
+
         header('Content-Encoding: none');
         echo $response;
 
@@ -322,11 +328,16 @@ final class Proxy extends AbstractProxy
         }
 
         $this->setData($response);
+        $output   = (string) $response;
         $response = $this->decodeResponse($response);
 
         if ($this->isNonBridgeOutput($response)) {
-            if ($this->matchDirectOutputUrls()) {
-                $this->sendDirectOutputUrlResponse($response);
+            $headers = (string) ($this->head['headers'] ?? '');
+
+            // A configured direct-output URL may answer with any status, but never with bridge data
+            if (($this->matchDirectOutputUrls() && !RawOutput::isBridgeData($headers, $output))
+                || RawOutput::isForBrowser($this->app->isClient('site'), $headers, $output)) {
+                $this->sendDirectOutputUrlResponse($output);
 
                 return true;
             }
