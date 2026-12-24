@@ -381,13 +381,7 @@ final class Proxy extends AbstractProxy
             return;
         }
 
-        $headers = explode("\n", $this->head['headers']);
-
-        foreach ($headers as $header) {
-            if (!preg_match('/^Content-Type:/i', $header)) {
-                continue;
-            }
-
+        foreach (ForwardedHeaders::fromRaw((string) $this->head['headers']) as $header) {
             header($header);
         }
     }
