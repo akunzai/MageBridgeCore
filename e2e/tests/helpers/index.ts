@@ -111,6 +111,5 @@ export const SystemConfigChecks = [
 export const BridgeConfigChecks = [
   'Store Relations',
   'Modify URLs',
-  'Disable MooTools',
   'Link to Magento',
 ] as const;

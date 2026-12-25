@@ -18,33 +18,4 @@ $j(document).ready(function(){
             document.getElementById('disable_css_mage').disabled = true;
         }
     });
-
-    $j('input[name="disable_js_all"]').change(function() {
-        if(this.value == 2 || this.value == 3) {
-            document.getElementById('disable_js_custom').disabled = false;
-        } else {
-            document.getElementById('disable_js_custom').disabled = true;
-        }
-    });
-
-    $j('input[name="use_google_api"]').change(function() {
-        if(this.value == 1) {
-            $j('#use_protoaculous0').attr('checked', true);
-            $j('#use_protoculous0').attr('checked', true);
-        }
-    });
-
-    $j('input[name="use_protoaculous"]').change(function() {
-        if(this.value == 1) {
-            $j('#use_google_api0').attr('checked', true);
-            $j('#use_protoculous0').attr('checked', true);
-        }
-    });
-
-    $j('input[name="use_protoculous"]').change(function() {
-        if(this.value == 1) {
-            $j('#use_google_api0').attr('checked', true);
-            $j('#use_protoaculous0').attr('checked', true);
-        }
-    });
 });

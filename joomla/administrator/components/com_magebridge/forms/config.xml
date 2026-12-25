@@ -98,13 +98,7 @@
         </fieldset>
 
         <fieldset name="javascript" label="COM_MAGEBRIDGE_MODEL_CONFIG_FIELDSET_JAVASCRIPT">
-            <field type="spacer" name="javascript_joomla" class="fieldgroup"/>
-            <field name="disable_js" type="disablejs"/>
-            <field name="disable_js_mootools" type="boolean" default="0"/>
-            <field name="disable_js_jquery" type="boolean" default="0"/>
-
             <field type="spacer" name="javascript_magento" class="fieldgroup"/>
-            <field name="disable_js_prototype" type="boolean" default="0"/>
             <field name="disable_js_mage" type="scripts"/>
             <field name="merge_js" type="list">
                 <option value="0">JNO</option>
@@ -112,13 +106,6 @@
                 <option value="2">COM_MAGEBRIDGE_MODEL_CONFIG_FIELD_MERGE_JS_OPTION_JS_MERGE</option>
             </field>
             <field name="use_google_api" type="boolean" default="0"/>
-            <field name="use_protoculous" type="boolean" default="0"/>
-            <field name="use_protoaculous" type="boolean" default="0"/>
-            <field name="replace_jquery" type="boolean" default="0"/>
-
-            <field type="spacer" name="javascript_advanced" class="fieldgroup"/>
-            <field name="disable_js_footools" type="boolean" default="0"/>
-            <field name="disable_js_frototype" type="boolean" default="0"/>
         </fieldset>
 
         <fieldset name="theming" label="COM_MAGEBRIDGE_MODEL_CONFIG_FIELDSET_THEMING">
@@ -145,7 +132,6 @@
                 <option value="file">COM_MAGEBRIDGE_MODEL_CONFIG_FIELD_DEBUG_LOG_OPTION_FILE</option>
                 <option value="both">COM_MAGEBRIDGE_MODEL_CONFIG_FIELD_DEBUG_LOG_OPTION_BOTH</option>
             </field>
-            <field name="debug_console" type="boolean" default="0"/>
             <field name="debug_display_errors" type="boolean" default="0"/>
 
             <field type="spacer" name="debugging_bar" class="fieldgroup"/>

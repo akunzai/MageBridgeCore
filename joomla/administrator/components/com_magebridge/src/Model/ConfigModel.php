@@ -213,12 +213,6 @@ class ConfigModel extends CommonModel
             $this->bridgeConfig['api_widgets'] = (new SiteConfigValue(['value' => 0]))->toArray();
         }
 
-        // Overload a certain values when the Magento Admin Panel needs to be loaded
-        if ($this->app->isClient('administrator') && $this->input->getCmd('option') == 'com_magebridge' && $this->input->getCmd('view') == 'root') {
-            //$this->bridgeConfig['debug'] = (new SiteConfigValue(['value' => 0]))->toArray();
-            $this->bridgeConfig['disable_js_all'] = (new SiteConfigValue(['value' => 1]))->toArray();
-            $this->bridgeConfig['disable_js_mootools'] = (new SiteConfigValue(['value' => 1]))->toArray();
-        }
         $protocol = $this->bridgeConfig['protocol']['value']; // http or https
         $port = $protocol == 'http' ? 80 : 443;
         if (isset($this->bridgeConfig['port']) && !empty($this->bridgeConfig['port']['value'])) {
@@ -433,17 +427,6 @@ class ConfigModel extends CommonModel
      */
     public function store($post)
     {
-        // If the custom list is empty, set another value
-        if (isset($post['disable_js_custom']) && isset($post['disable_js_all'])) {
-            if ($post['disable_js_all'] == 2 && empty($post['disable_js_custom'])) {
-                $post['disable_js_all'] = 0;
-            }
-
-            if ($post['disable_js_all'] == 3 && empty($post['disable_js_custom'])) {
-                $post['disable_js_all'] = 1;
-            }
-        }
-
         // Convert "disable_css_mage" array into comma-separated string
         if (isset($post['disable_css_mage']) && is_array($post['disable_css_mage'])) {
             if (empty($post['disable_css_mage'][0])) {

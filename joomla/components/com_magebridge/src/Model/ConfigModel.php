@@ -154,13 +154,6 @@ final class ConfigModel extends AbstractModel
             $this->config['api_widgets'] = (new Value(['value' => 0]))->toArray();
         }
 
-        if ($this->app->isClient('administrator')
-            && $this->input->getCmd('option') === 'com_magebridge'
-            && $this->input->getCmd('view') === 'root') {
-            $this->config['disable_js_all']      = (new Value(['value' => 1]))->toArray();
-            $this->config['disable_js_mootools'] = (new Value(['value' => 1]))->toArray();
-        }
-
         $protocol = (string) ($this->config['protocol']['value'] ?? 'http');
         $port     = $protocol === 'http' ? 80 : 443;
 
@@ -341,16 +334,6 @@ final class ConfigModel extends AbstractModel
      */
     public function store(array $post): bool
     {
-        if (isset($post['disable_js_custom'], $post['disable_js_all'])) {
-            if ((int) $post['disable_js_all'] === 2 && empty($post['disable_js_custom'])) {
-                $post['disable_js_all'] = 0;
-            }
-
-            if ((int) $post['disable_js_all'] === 3 && empty($post['disable_js_custom'])) {
-                $post['disable_js_all'] = 1;
-            }
-        }
-
         if (isset($post['disable_css_mage']) && is_array($post['disable_css_mage'])) {
             if (empty($post['disable_css_mage'][0])) {
                 array_shift($post['disable_css_mage']);

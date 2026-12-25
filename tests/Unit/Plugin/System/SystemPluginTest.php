@@ -117,81 +117,6 @@ final class SystemPluginTest extends TestCase
     }
 
     /**
-     * Test getBaseUrl strips protocol.
-     */
-    public function testGetBaseUrlStripsProtocol(): void
-    {
-        $plugin = new TestableSystemPlugin();
-
-        $this->assertSame('example.com', $plugin->getBaseUrl('http://example.com'));
-        $this->assertSame('example.com', $plugin->getBaseUrl('https://example.com'));
-        $this->assertSame('example.com/path', $plugin->getBaseUrl('https://example.com/path'));
-    }
-
-    /**
-     * Test getBaseJsUrl strips protocol and js suffix.
-     */
-    public function testGetBaseJsUrlStripsProtocolAndJsSuffix(): void
-    {
-        $plugin = new TestableSystemPlugin();
-
-        $this->assertSame('example.com/', $plugin->getBaseJsUrl('http://example.com/js'));
-        $this->assertSame('example.com/', $plugin->getBaseJsUrl('https://example.com/js/'));
-    }
-
-    /**
-     * Test getBaseJsUrl returns empty string for null.
-     */
-    public function testGetBaseJsUrlReturnsEmptyForNull(): void
-    {
-        $plugin = new TestableSystemPlugin();
-
-        $this->assertSame('', $plugin->getBaseJsUrl(null));
-        $this->assertSame('', $plugin->getBaseJsUrl(''));
-    }
-
-    /**
-     * Test allowHandleJavaScript returns true for site client.
-     */
-    public function testAllowHandleJavaScriptReturnsTrueForSiteClient(): void
-    {
-        $plugin = new TestableSystemPlugin();
-        $plugin->setClientSite(true);
-
-        $this->assertTrue($plugin->allowHandleJavaScript());
-    }
-
-    /**
-     * Test allowHandleJavaScript returns true for admin MageBridge root view.
-     */
-    public function testAllowHandleJavaScriptReturnsTrueForAdminMageBridgeRoot(): void
-    {
-        $plugin = new TestableSystemPlugin();
-        $plugin->setClientSite(false);
-        $plugin->setClientAdmin(true);
-        $plugin->setDocType('html');
-        $plugin->setOption('com_magebridge');
-        $plugin->setView('root');
-
-        $this->assertTrue($plugin->allowHandleJavaScript());
-    }
-
-    /**
-     * Test allowHandleJavaScript returns false for admin non-MageBridge.
-     */
-    public function testAllowHandleJavaScriptReturnsFalseForAdminNonMageBridge(): void
-    {
-        $plugin = new TestableSystemPlugin();
-        $plugin->setClientSite(false);
-        $plugin->setClientAdmin(true);
-        $plugin->setDocType('html');
-        $plugin->setOption('com_content');
-        $plugin->setView('article');
-
-        $this->assertFalse($plugin->allowHandleJavaScript());
-    }
-
-    /**
      * Test isApiOrJsonView returns true for ajax view.
      */
     public function testIsApiOrJsonViewReturnsTrueForAjaxView(): void
@@ -234,46 +159,6 @@ final class SystemPluginTest extends TestCase
         $this->assertFalse($plugin->isApiOrJsonView('products', 'list', 'display'));
         $this->assertFalse($plugin->isApiOrJsonView('root', 'default', 'view'));
     }
-
-    /**
-     * Test MooTools scripts to disable.
-     */
-    public function testGetMooToolsScripts(): void
-    {
-        $scripts = TestableSystemPlugin::getMooToolsScripts();
-
-        $this->assertContains('media/system/js/modal.js', $scripts);
-        $this->assertContains('media/system/js/validate.js', $scripts);
-        $this->assertContains('beez_20/javascript/hide.js', $scripts);
-        $this->assertContains('md_stylechanger.js', $scripts);
-        $this->assertContains('media/com_finder/js/autocompleter.js', $scripts);
-    }
-
-    /**
-     * Test shouldRemoveScript returns true for MooTools script when disabled.
-     */
-    public function testShouldRemoveScriptReturnsTrueForMooToolsWhenDisabled(): void
-    {
-        $plugin = new TestableSystemPlugin();
-        $plugin->setDisableMooTools(true);
-
-        $this->assertTrue($plugin->shouldRemoveScript('/media/system/js/mootools-core.js'));
-        $this->assertTrue($plugin->shouldRemoveScript('/media/system/js/modal.js'));
-    }
-
-    /**
-     * Test shouldRemoveScript returns false for non-MooTools script.
-     */
-    public function testShouldRemoveScriptReturnsFalseForNonMooTools(): void
-    {
-        $plugin = new TestableSystemPlugin();
-        $plugin->setDisableMooTools(true);
-
-        // jQuery scripts should not be removed
-        $this->assertFalse($plugin->shouldRemoveScript('/media/system/js/jquery.min.js'));
-        // MageBridge scripts should not be removed
-        $this->assertFalse($plugin->shouldRemoveScript('/media/com_magebridge/js/magebridge.js'));
-    }
 }
 
 /**
@@ -285,12 +170,6 @@ class TestableSystemPlugin
     private string $forwardedProto = '';
     private string $forwardedFor = '';
     private string $realIp = '';
-    private bool $clientSite = true;
-    private bool $clientAdmin = false;
-    private string $docType = 'html';
-    private string $option = 'com_magebridge';
-    private string $view = 'root';
-    private bool $disableMooTools = false;
 
     /**
      * Set URI SSL state.
@@ -325,54 +204,6 @@ class TestableSystemPlugin
     }
 
     /**
-     * Set client site state.
-     */
-    public function setClientSite(bool $site): void
-    {
-        $this->clientSite = $site;
-    }
-
-    /**
-     * Set client admin state.
-     */
-    public function setClientAdmin(bool $admin): void
-    {
-        $this->clientAdmin = $admin;
-    }
-
-    /**
-     * Set document type.
-     */
-    public function setDocType(string $type): void
-    {
-        $this->docType = $type;
-    }
-
-    /**
-     * Set option.
-     */
-    public function setOption(string $option): void
-    {
-        $this->option = $option;
-    }
-
-    /**
-     * Set view.
-     */
-    public function setView(string $view): void
-    {
-        $this->view = $view;
-    }
-
-    /**
-     * Set disable MooTools.
-     */
-    public function setDisableMooTools(bool $disable): void
-    {
-        $this->disableMooTools = $disable;
-    }
-
-    /**
      * Check if the current request is using SSL.
      */
     public function isSecureConnection(): bool
@@ -399,50 +230,6 @@ class TestableSystemPlugin
     }
 
     /**
-     * Get the Magento Base URL.
-     */
-    public function getBaseUrl(string $url): string
-    {
-        return preg_replace('/^(https|http):\/\//', '', $url) ?? '';
-    }
-
-    /**
-     * Get the Magento Base JS URL.
-     */
-    public function getBaseJsUrl(?string $url): string
-    {
-        if ($url === null || $url === '') {
-            return '';
-        }
-
-        $url = preg_replace('/^(https|http):\/\//', '', $url);
-        $url = preg_replace('/(js|js\/)$/', '', $url);
-
-        return $url ?? '';
-    }
-
-    /**
-     * Check if JavaScript handling is allowed.
-     */
-    public function allowHandleJavaScript(): bool
-    {
-        if ($this->clientSite) {
-            return true;
-        }
-
-        if (
-            $this->clientAdmin
-            && $this->docType === 'html'
-            && $this->option === 'com_magebridge'
-            && $this->view === 'root'
-        ) {
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
      * Check if view/task/controller indicates API or JSON request.
      */
     public function isApiOrJsonView(string $view, string $task, string $controller): bool
@@ -459,56 +246,6 @@ class TestableSystemPlugin
 
         if (in_array($controller, $apiViews)) {
             return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * Get list of MooTools scripts to disable.
-     *
-     * @return array<int, string>
-     */
-    public static function getMooToolsScripts(): array
-    {
-        return [
-            'media/system/js/modal.js',
-            'media/system/js/validate.js',
-            'beez_20/javascript/hide.js',
-            'md_stylechanger.js',
-            'media/com_finder/js/autocompleter.js',
-        ];
-    }
-
-    /**
-     * Check if a script should be removed.
-     */
-    public function shouldRemoveScript(string $script): bool
-    {
-        if (!$this->disableMooTools) {
-            return false;
-        }
-
-        // jQuery scripts should not be removed
-        if (stristr($script, 'jquery')) {
-            return false;
-        }
-
-        // MageBridge scripts should not be removed
-        if (stristr($script, 'com_magebridge')) {
-            return false;
-        }
-
-        // Check for mootools in script name
-        if (preg_match('/mootools/', $script)) {
-            return true;
-        }
-
-        // Check against known MooTools scripts
-        foreach (self::getMooToolsScripts() as $mootoolsScript) {
-            if (preg_match('/' . str_replace('/', '\/', $mootoolsScript) . '$/', $script)) {
-                return true;
-            }
         }
 
         return false;
