@@ -132,6 +132,11 @@ class DisplayController extends BaseController
         }
 
         $redirect = (string) $app->getInput()->getString('redirect');
+
+        if (!UrlHelper::isOwnUrl($redirect, [Uri::root()])) {
+            $redirect = Uri::root();
+        }
+
         $app->redirect($redirect);
         $app->close();
     }
