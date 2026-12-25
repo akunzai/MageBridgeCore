@@ -34,6 +34,14 @@ final class CurlAdapter
     }
 
     /**
+     * Seconds to wait for Magento. cURL reads 0 as "no limit", so fall back to the default of the setting.
+     */
+    public static function timeout(mixed $setting): int
+    {
+        return (int) $setting > 0 ? (int) $setting : 120;
+    }
+
+    /**
      * Send HTTP request using cURL.
      *
      * @return mixed
@@ -56,7 +64,7 @@ final class CurlAdapter
         curl_setopt($ch, CURLOPT_URL, $this->url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_HEADER, true);
-        curl_setopt($ch, CURLOPT_TIMEOUT, (int) ConfigModel::load('api_timeout', 15));
+        curl_setopt($ch, CURLOPT_TIMEOUT, self::timeout(ConfigModel::load('curl_timeout')));
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
         curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
 
