@@ -8,6 +8,7 @@ defined('_JEXEC') or die;
 
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Uri\Uri;
 use Joomla\Event\SubscriberInterface;
 use MageBridge\Component\MageBridge\Site\Library\Plugin;
 use MageBridge\Component\MageBridge\Site\Model\BridgeModel;
@@ -123,7 +124,13 @@ class MageBridgePlugin extends Plugin implements SubscriberInterface
         $redirectUrl = $this->bridge->getSessionData('redirect_url');
 
         if (!empty($redirectUrl)) {
-            $redirectUrl = UrlHelper::route($redirectUrl);
+            $redirectUrl = UrlHelper::route($redirectUrl, false);
+
+            // The target can come from the address of the request
+            if (!UrlHelper::isOwnUrl($redirectUrl, [Uri::base(), $this->bridge->getMagentoUrl()])) {
+                $redirectUrl = $this->bridge->getJoomlaBridgeUrl();
+            }
+
             $this->app->redirect($redirectUrl);
             $this->app->close();
         }

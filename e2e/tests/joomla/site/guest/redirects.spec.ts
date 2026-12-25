@@ -49,4 +49,17 @@ test.describe('Magento redirects on the storefront', () => {
     await expectStorefront(page, '');
     await expect(page.locator('#system-message-container')).toContainText('Invalid subscription ID.');
   });
+
+  test('an intermediate page does not lead to another site', async ({ request }) => {
+    const redirectTo = async (target: string) => {
+      const url = store(`magebridge/redirect/index/url/${Buffer.from(target).toString('base64')}`);
+      const response = await request.get(url, { maxRedirects: 0 });
+
+      return new URL(response.headers()['location'], 'https://www.dev.localhost:8443');
+    };
+
+    expect((await redirectTo('https://example.com/')).host).toBe('www.dev.localhost:8443');
+    expect((await redirectTo('https://www.dev.localhost:8443/store?request=contacts')).searchParams.get('request')).toBe('contacts');
+    expect((await redirectTo('checkout/cart')).searchParams.get('request')).toBe('checkout/cart');
+  });
 });

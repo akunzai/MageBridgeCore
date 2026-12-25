@@ -500,6 +500,34 @@ final class UrlHelper
         return Route::_($url, $xhtml, $ssl);
     }
 
+    /**
+     * Whether an address stays on this site: a path, or an address below one of the given sites.
+     *
+     * Uri::isInternal() refuses a path such as "/store" or "store", which is what route() returns.
+     *
+     * @param array<int, string|null> $sites
+     */
+    public static function isOwnUrl(string $url, array $sites): bool
+    {
+        // Browsers read a backslash as a slash, and drop control characters
+        if (preg_match('/[\\\\\x00-\x20]/', $url) === 1) {
+            return false;
+        }
+
+        if ($url !== '' && preg_match('#^(?://|[a-z][a-z0-9+.-]*:)#i', $url) !== 1) {
+            return true;
+        }
+
+        foreach ($sites as $site) {
+            if (preg_match('#^https?://[^/?\#]+#i', (string) $site, $match) === 1
+                && preg_match('#^' . preg_quote($match[0], '#') . '(?:[/?\#]|$)#i', $url) === 1) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static function isSSLPage(?string $request = null): bool
     {
         /** @var CMSApplication */

@@ -24,6 +24,36 @@ final class UrlHelperTest extends TestCase
         $this->helper = new TestableUrlHelper();
     }
 
+    /**
+     * @return array<string, array{string, bool}>
+     */
+    public static function redirectTargets(): array
+    {
+        return [
+            'path'             => ['/store?view=root&request=checkout/cart/', true],
+            'relative path'    => ['store?view=root&request=https://example.org/', true],
+            'this site'        => ['https://www.example.com/store', true],
+            'this host only'   => ['https://www.example.com', true],
+            'Magento'          => ['https://shop.example.com/checkout/cart/', true],
+            'other site'       => ['https://example.org/', false],
+            'look-alike host'  => ['https://www.example.com.example.org/', false],
+            'user name'        => ['https://www.example.com@example.org/', false],
+            'other port'       => ['https://www.example.com:8443/', false],
+            'two slashes'      => ['//example.org/', false],
+            'backslash'        => ['/\\example.org/', false],
+            'tab'              => ["/\t/example.org/", false],
+            'scheme only'      => ['https:example.org', false],
+            'script'           => ['javascript:alert(1)', false],
+            'empty'            => ['', false],
+        ];
+    }
+
+    #[DataProvider('redirectTargets')]
+    public function testRecognisesItsOwnAddresses(string $url, bool $own): void
+    {
+        $this->assertSame($own, UrlHelper::isOwnUrl($url, ['https://www.example.com/', 'https://shop.example.com/', null]));
+    }
+
     #[DataProvider('layoutUrlProvider')]
     public function testGetLayoutUrl(?string $layout, int|string|null $id, ?string $expected): void
     {
