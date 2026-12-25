@@ -15,6 +15,7 @@ use Joomla\CMS\Uri\Uri;
 use MageBridge\Component\MageBridge\Administrator\Model\ConfigModel;
 use MageBridge\Component\MageBridge\Site\Helper\MageBridgeHelper;
 use MageBridge\Component\MageBridge\Site\Helper\UrlHelper;
+use MageBridge\Component\MageBridge\Site\Model\Proxy\Adapter\CurlAdapter;
 
 final class Proxy extends AbstractProxy
 {
@@ -525,7 +526,7 @@ final class Proxy extends AbstractProxy
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_HEADER, false);
-        curl_setopt($ch, CURLOPT_TIMEOUT, (int) ConfigModel::load('api_timeout', 15));
+        curl_setopt($ch, CURLOPT_TIMEOUT, CurlAdapter::timeout(ConfigModel::load('curl_timeout')));
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, $this->allow_redirects);
         curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
 
