@@ -100,11 +100,6 @@
         <fieldset name="javascript" label="COM_MAGEBRIDGE_MODEL_CONFIG_FIELDSET_JAVASCRIPT">
             <field type="spacer" name="javascript_magento" class="fieldgroup"/>
             <field name="disable_js_mage" type="magebridge.scripts"/>
-            <field name="merge_js" type="list">
-                <option value="0">JNO</option>
-                <option value="1">COM_MAGEBRIDGE_MODEL_CONFIG_FIELD_MERGE_JS_OPTION_JS_INDEX</option>
-                <option value="2">COM_MAGEBRIDGE_MODEL_CONFIG_FIELD_MERGE_JS_OPTION_JS_MERGE</option>
-            </field>
             <field name="use_google_api" type="magebridge.boolean"/>
         </fieldset>
 
