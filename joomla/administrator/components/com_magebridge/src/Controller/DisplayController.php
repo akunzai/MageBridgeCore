@@ -366,7 +366,12 @@ class DisplayController extends BaseController
             }
         }
 
-        $redirect = $this->input->getString('redirect');
+        $redirect = (string) $this->input->getString('redirect');
+
+        if (!UrlHelper::isOwnUrl($redirect, [Uri::root()])) {
+            $redirect = 'index.php?option=com_magebridge';
+        }
+
         $app->redirect($redirect);
         $app->close();
     }
