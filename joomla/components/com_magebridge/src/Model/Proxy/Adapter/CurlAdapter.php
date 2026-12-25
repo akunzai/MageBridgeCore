@@ -65,8 +65,8 @@ final class CurlAdapter
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_HEADER, true);
         curl_setopt($ch, CURLOPT_TIMEOUT, self::timeout(ConfigModel::load('curl_timeout')));
-        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-        curl_setopt($ch, CURLOPT_MAXREDIRS, 5);
+        // A followed redirect loses the bridge data, so Proxy hands it to the visitor's browser
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
 
         // Set POST data if provided
         // Each segment in $this->data should already be JSON encoded by encodeRequest()
