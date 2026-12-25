@@ -59,7 +59,6 @@ final class Defaults
             'disable_css_all'                     => 0,
             'disable_default_css'                 => 1,
             'disable_js_mage'                     => 'varien/menu.js,lib/ds-sleight.js,js/ie6.js',
-            'merge_js'                            => 0,
             'merge_css'                           => 0,
             'use_google_api'                      => 0,
             'bridge_cookie_all'                   => 0,

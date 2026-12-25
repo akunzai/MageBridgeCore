@@ -94,23 +94,6 @@ class Yireo_MageBridge_Model_Headers extends Yireo_MageBridge_Model_Block
                     $headers['items'][$index] = $item;
                 }
 
-                // Add merge scripts
-                if (Mage::getStoreConfigFlag('dev/js/merge_files') == 1) {
-                    $js = [];
-                    foreach ($headers['items'] as $item) {
-                        if (isset($item['file']) && is_readable($item['file'])) {
-                            if (preg_match('/js$/', $item['type'])) {
-                                $js[] = $item['file'];
-                            }
-                        }
-                    }
-                    if (!empty($js)) {
-                        $headers['merge_js'] = Mage::getDesign()->getMergedJsUrl($js);
-                    } else {
-                        $headers['merge_js'] = null;
-                    }
-                }
-
                 // Add merge CSS
                 if (Mage::getStoreConfigFlag('dev/css/merge_css_files') == 1) {
                     $css = [];
