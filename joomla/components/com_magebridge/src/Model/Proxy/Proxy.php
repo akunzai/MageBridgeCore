@@ -330,11 +330,30 @@ final class Proxy extends AbstractProxy
 
         $adapter->setData($data);
         $response = $adapter->send();
+        $redirect = null;
+
+        // A web server that moves the bridge itself, such as to HTTPS, wants the same POST again
+        for ($repeats = 0; $response !== false; $repeats++) {
+            $redirect = RedirectResponse::fromHeaders((string) ($this->head['headers'] ?? ''));
+            $moved    = $redirect?->repeatedBridgeUrl($url);
+
+            if ($moved === null || $repeats === 3) {
+                break;
+            }
+
+            $url = $moved;
+            $adapter->setUrl($url);
+            $response = $adapter->send();
+        }
 
         if ($response === false) {
             $this->init = self::CONNECTION_ERROR;
 
             return false;
+        }
+
+        if ($redirect !== null && $this->allow_redirects) {
+            return $this->redirectVisitor($redirect);
         }
 
         $this->setData($response);
@@ -361,6 +380,33 @@ final class Proxy extends AbstractProxy
         $this->bridge->store($response);
 
         $this->init = self::CONNECTION_SUCCESS;
+
+        return true;
+    }
+
+    /**
+     * Send the visitor to the page Magento redirects to. Ends the request, unless the redirect is of no use to a visitor.
+     */
+    protected function redirectVisitor(RedirectResponse $redirect): bool
+    {
+        $root    = $this->bridge->getJoomlaBridgeUrl();
+        $request = $redirect->magentoRequest((string) $this->bridge->getMagentoUrl(), $root);
+
+        if ($redirect->isBridgeEndpoint() || ($request === null && !$redirect->isWebUrl())) {
+            $this->debug->error('Magento redirects the bridge to ' . $redirect->location);
+            $this->init = self::CONNECTION_ERROR;
+
+            return false;
+        }
+
+        foreach ($redirect->messages as $message) {
+            $this->app->enqueueMessage($message['text'], $message['type']);
+        }
+
+        $target = $request === null ? $redirect->location : RedirectResponse::storefrontUrl($root, $request);
+
+        $this->debug->notice('Redirecting the visitor to ' . $target);
+        $this->app->redirect($target, $redirect->status);
 
         return true;
     }

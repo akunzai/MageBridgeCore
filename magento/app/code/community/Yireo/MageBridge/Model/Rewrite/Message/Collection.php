@@ -29,15 +29,15 @@ class Yireo_MageBridge_Model_Rewrite_Message_Collection extends Mage_Core_Model_
             $text = base64_encode($message->getCode());
             switch ($message->getType()) {
                 case 'error':
-                    header('X-MageBridge-Error: '.$text);
+                    header('X-MageBridge-Error: '.$text, false);
                     break;
                 case 'warning':
-                    header('X-MageBridge-Warning: '.$text);
+                    header('X-MageBridge-Warning: '.$text, false);
                     break;
                 case 'success':
                 case 'notice':
                 default:
-                    header('X-MageBridge-Notice: '.$text);
+                    header('X-MageBridge-Notice: '.$text, false);
                     break;
             }
         }
