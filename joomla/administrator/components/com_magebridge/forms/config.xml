@@ -106,9 +106,6 @@
                 <option value="2">COM_MAGEBRIDGE_MODEL_CONFIG_FIELD_MERGE_JS_OPTION_JS_MERGE</option>
             </field>
             <field name="use_google_api" type="boolean" default="0"/>
-            <field name="use_protoculous" type="boolean" default="0"/>
-            <field name="use_protoaculous" type="boolean" default="0"/>
-            <field name="replace_jquery" type="boolean" default="0"/>
         </fieldset>
 
         <fieldset name="theming" label="COM_MAGEBRIDGE_MODEL_CONFIG_FIELDSET_THEMING">
