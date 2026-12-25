@@ -121,9 +121,6 @@ class CheckModel extends CommonModel
         $status = (int) ConfigModel::load('modify_url') === 1 ? self::CHECK_OK : self::CHECK_WARNING;
         $this->addResult('bridge', 'Modify URLs', $status, Text::_('COM_MAGEBRIDGE_CHECK_BRIDGE_MODIFY_URL'));
 
-        $status = (int) ConfigModel::load('disable_js_mootools') === 1 ? self::CHECK_OK : self::CHECK_WARNING;
-        $this->addResult('bridge', 'Disable MooTools', $status, Text::_('COM_MAGEBRIDGE_CHECK_BRIDGE_DISABLE_MOOTOOLS'));
-
         $status = (int) ConfigModel::load('link_to_magento') === 0 ? self::CHECK_OK : self::CHECK_WARNING;
         $this->addResult('bridge', 'Link to Magento', $status, Text::_('COM_MAGEBRIDGE_CHECK_BRIDGE_LINK_TO_MAGENTO'));
 

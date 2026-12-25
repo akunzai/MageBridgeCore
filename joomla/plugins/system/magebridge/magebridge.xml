@@ -38,10 +38,6 @@
                 <field name="enable_comuser_redirect" type="magebridge.boolean" default="0" label="PLG_SYSTEM_MAGEBRIDGE_ENABLE_COMUSER_REDIRECT" description="PLG_SYSTEM_MAGEBRIDGE_ENABLE_COMUSER_REDIRECT_DESC" />
                 <field name="enable_urlreplacement_redirect" type="magebridge.boolean" default="1" label="PLG_SYSTEM_MAGEBRIDGE_ENABLE_URLREPLACEMENT_REDIRECT" description="PLG_SYSTEM_MAGEBRIDGE_ENABLE_URLREPLACEMENT_REDIRECT_DESC" />
                 <field name="override_core" type="magebridge.boolean" default="1" label="PLG_SYSTEM_MAGEBRIDGE_OVERRIDE_CORE" description="PLG_SYSTEM_MAGEBRIDGE_OVERRIDE_CORE_DESC" />
-                <field name="filter_js" type="list" default="remove" label="PLG_SYSTEM_MAGEBRIDGE_FILTER_JS" description="PLG_SYSTEM_MAGEBRIDGE_FILTER_JS_DESC">
-                    <option value="comment">PLG_SYSTEM_MAGEBRIDGE_FILTER_JS_OPTION_COMMENT</option>
-                    <option value="remove">PLG_SYSTEM_MAGEBRIDGE_FILTER_JS_OPTION_REMOVE</option>
-                </field>
                 <field name="spoof_jomsocial_events" type="magebridge.boolean" default="0" label="PLG_SYSTEM_MAGEBRIDGE_SPOOF_JOMSOCIAL_EVENTS" description="PLG_SYSTEM_MAGEBRIDGE_SPOOF_JOMSOCIAL_EVENTS_DESC" />
                 <field name="spoof_cb_events" type="magebridge.boolean" default="0" label="PLG_SYSTEM_MAGEBRIDGE_SPOOF_CB_EVENTS" description="PLG_SYSTEM_MAGEBRIDGE_SPOOF_CB_EVENTS_DESC" />
                 <field name="spoof_magento_login" type="magebridge.boolean" default="0" label="PLG_SYSTEM_MAGEBRIDGE_SPOOF_MAGENTO_LOGIN" description="PLG_SYSTEM_MAGEBRIDGE_SPOOF_MAGENTO_LOGIN_DESC" />

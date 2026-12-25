@@ -51,22 +51,6 @@ class MageBridgeRt extends CMSPlugin implements SubscriberInterface
             return false;
         }
 
-        // Load the blacklist settings
-        $blacklist = $app->getConfig()->get('magebridge.script.blacklist');
-        if (empty($blacklist)) {
-            $blacklist = [];
-        }
-        $blacklist[] = '/rokbox.js';
-        $blacklist[] = 'gantry/js/browser-engines.js';
-        $app->getConfig()->set('magebridge.script.blacklist', $blacklist);
-
-        // Load the whitelist settings
-        $whitelist = $app->getConfig()->get('magebridge.script.whitelist');
-        if (empty($whitelist)) {
-            $whitelist = [];
-        }
-        $app->getConfig()->set('magebridge.script.whitelist', $whitelist);
-
         // Read the template-related files
         $ini = PathHelper::getThemesPath() . '/' . $app->getTemplate() . '/params.ini';
         $ini_content = @file_get_contents($ini);

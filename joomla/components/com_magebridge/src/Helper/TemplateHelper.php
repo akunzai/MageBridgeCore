@@ -79,9 +79,6 @@ final class TemplateHelper
         }
 
         $document->setHeadData($headers);
-
-        AdminConfigModel::load('disable_js_footools', 1);
-        AdminConfigModel::load('disable_js_mootools', 0);
     }
 
     public static function getPageLayout(): ?string
