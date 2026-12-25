@@ -17,6 +17,11 @@ dc_exec() {
   ${CONTAINER_COMPOSE} exec ${TTY_FLAG} "$@"
 }
 
+die() {
+  echo "ERROR: $1" >&2
+  exit 1
+}
+
 # shellcheck disable=1091
 [[ -f "${SCRIPT_DIR}/.env" ]] && source "${SCRIPT_DIR}/.env"
 
@@ -41,6 +46,12 @@ SAMPLE_DATA_TGZ="${SAMPLE_DATA_TGZ:-sample_data_1.9.2.4.tgz}"
 SAMPLE_DATA_URL="${SAMPLE_DATA_URL:-https://github.com/Vinai/compressed-magento-sample-data/raw/master/compressed-magento-sample-data-1.9.2.4.tgz}"
 CACHE_DIR="/var/www/html/.modman/MageBridge/.devcontainer/openmage/.cache"
 
+# The SQL file marks the Sample Data as installed, so remove it to let the next run try again
+sample_data_failed() {
+  dc_exec openmage rm -f "/var/www/html/${SAMPLE_DATA_SQL}"
+  die "$1"
+}
+
 echo "Checking database ..."
 for _ in $(seq 1 20); do
   # Always use -T for MySQL operations (no TTY needed)
@@ -54,13 +65,16 @@ if ! dc_exec openmage test -f app/etc/local.xml; then
   # Sample Data must be imported BEFORE install.php runs,
   # otherwise the SQL import will overwrite the admin user created by install.php
   if [[ "${INSTALL_SAMPLE_DATA}" = "true" ]] && ! dc_exec openmage test -f "/var/www/html/${SAMPLE_DATA_SQL}"; then
-    # Check if sample data exists in cache (mounted from host)
-    if dc_exec openmage test -f "${CACHE_DIR}/${SAMPLE_DATA_TGZ}"; then
+    # Check if intact sample data exists in cache (mounted from host)
+    if dc_exec openmage gzip -tq "${CACHE_DIR}/${SAMPLE_DATA_TGZ}" 2>/dev/null; then
       echo "Using cached Sample Data ..."
       dc_exec --user www-data openmage cp "${CACHE_DIR}/${SAMPLE_DATA_TGZ}" /tmp/sample_data.tgz
     else
       echo "Downloading Sample Data ..."
-      dc_exec --user www-data openmage curl -Lo /tmp/sample_data.tgz "${SAMPLE_DATA_URL}"
+      if ! dc_exec --user www-data openmage curl -fL --retry 3 --retry-all-errors -o /tmp/sample_data.tgz "${SAMPLE_DATA_URL}" ||
+        ! dc_exec openmage gzip -t /tmp/sample_data.tgz; then
+        die "Could not download the Sample Data from ${SAMPLE_DATA_URL}"
+      fi
 
       # Save to cache for next time (use root to avoid permission issues)
       echo "Caching Sample Data for future use ..."
@@ -70,15 +84,18 @@ if ! dc_exec openmage test -f app/etc/local.xml; then
     fi
 
     echo "Uncompressing Sample Data ..."
-    dc_exec --user www-data openmage tar zxf /tmp/sample_data.tgz -C /tmp/
+    dc_exec --user www-data openmage tar zxf /tmp/sample_data.tgz -C /tmp/ ||
+      die "Could not uncompress the Sample Data"
 
     echo "Copying Sample Data files into the OpenMage directory ..."
-    dc_exec --user www-data openmage sh -c "cp -r /tmp/${SAMPLE_DATA_DIR}/* /var/www/html/"
+    dc_exec --user www-data openmage sh -c "cp -r /tmp/${SAMPLE_DATA_DIR}/* /var/www/html/" ||
+      sample_data_failed "Could not copy the Sample Data"
 
     echo "Importing Sample Data into the database ..."
     # Always use -T for MySQL operations (no TTY needed)
     # shellcheck disable=SC2086
-    ${CONTAINER_COMPOSE} exec -T --user www-data openmage sh -c "MYSQL_PWD=${OPENMAGE_DB_PASSWORD} mysql --skip-ssl -h ${OPENMAGE_DB_HOST} -u${OPENMAGE_DB_USER} ${OPENMAGE_DB_NAME} < /var/www/html/${SAMPLE_DATA_SQL}"
+    ${CONTAINER_COMPOSE} exec -T --user www-data openmage sh -c "MYSQL_PWD=${OPENMAGE_DB_PASSWORD} mysql --skip-ssl -h ${OPENMAGE_DB_HOST} -u${OPENMAGE_DB_USER} ${OPENMAGE_DB_NAME} < /var/www/html/${SAMPLE_DATA_SQL}" ||
+      sample_data_failed "Could not import the Sample Data"
 
     echo "Cleaning up Sample Data files ..."
     dc_exec --user www-data openmage rm /tmp/sample_data.tgz
