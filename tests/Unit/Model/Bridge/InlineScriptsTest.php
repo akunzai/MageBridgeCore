@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace MageBridge\Tests\Unit\Model\Bridge;
 
+use MageBridge\Component\MageBridge\Site\Model\Bridge\Headers;
 use MageBridge\Component\MageBridge\Site\Model\Bridge\InlineScripts;
 use PHPUnit\Framework\TestCase;
 
@@ -35,20 +36,32 @@ final class InlineScriptsTest extends TestCase
         $this->assertSame([], InlineScripts::fromHeaders(['custom' => ['', false]]));
     }
 
-    public function testFollowsTheSettingThatDisablesMagentoScripts(): void
+    public function testAllInTheDisabledMagentoScriptsDisablesEveryScript(): void
     {
-        $headers = ['custom' => [self::encode('<script>new Translate([]);</script>')]];
+        $this->assertTrue(Headers::disablesAllScripts('ALL'));
+        $this->assertTrue(Headers::disablesAllScripts('all'));
+        $this->assertTrue(Headers::disablesAllScripts('ALL,varien/menu.js'));
+        $this->assertTrue(Headers::disablesAllScripts('varien/menu.js, All'));
+    }
 
-        $this->assertSame([], InlineScripts::fromHeaders($headers, 1));
-        $this->assertSame([], InlineScripts::fromHeaders($headers, 2));
-        $this->assertCount(1, InlineScripts::fromHeaders($headers, 3));
+    public function testIndividualNamesDoNotDisableEveryScript(): void
+    {
+        $this->assertFalse(Headers::disablesAllScripts(''));
+        $this->assertFalse(Headers::disablesAllScripts('varien/menu.js,lib/all.js'));
     }
 
     public function testHeadersAddThemToTheDocument(): void
     {
         $source = (string) file_get_contents(dirname(__DIR__, 4) . '/joomla/components/com_magebridge/src/Model/Bridge/Headers.php');
 
-        $this->assertStringContainsString('InlineScripts::fromHeaders($headers, $disableJsAll)', $source);
+        $this->assertStringContainsString('InlineScripts::fromHeaders($headers)', $source);
+    }
+
+    public function testHeadersCheckForAllBeforeAddingAnyScript(): void
+    {
+        $source = (string) file_get_contents(dirname(__DIR__, 4) . '/joomla/components/com_magebridge/src/Model/Bridge/Headers.php');
+
+        $this->assertMatchesRegularExpression('/function loadJs\(.*?self::disablesAllScripts\(.*?return false;.*?->addScript\(/s', $source);
     }
 
     private static function encode(string $value): string

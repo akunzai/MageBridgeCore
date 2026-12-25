@@ -197,27 +197,6 @@ final class HeadersTest extends TestCase
         $this->assertTrue($this->headers->isDisabled('js/script1.js'));
         $this->assertTrue($this->headers->isDisabled('js/script2.js'));
     }
-
-    public function testIsAllowedCustomJsReturnsTrueWhenInList(): void
-    {
-        $this->headers->setCustomJsList('js/custom1.js, js/custom2.js');
-
-        $this->assertTrue($this->headers->isAllowedCustomJs('js/custom1.js'));
-    }
-
-    public function testIsAllowedCustomJsReturnsFalseWhenNotInList(): void
-    {
-        $this->headers->setCustomJsList('js/custom1.js');
-
-        $this->assertFalse($this->headers->isAllowedCustomJs('js/other.js'));
-    }
-
-    public function testIsAllowedCustomJsReturnsFalseWhenListIsEmpty(): void
-    {
-        $this->headers->setCustomJsList('');
-
-        $this->assertFalse($this->headers->isAllowedCustomJs('js/any.js'));
-    }
 }
 
 /**
@@ -230,7 +209,6 @@ class TestableHeaders
     private $responseData = null;
     private string $baseJsUrl = 'https://magento.example.com/js/';
     private string $disabledList = '';
-    private string $customJsList = '';
 
     public function setResponseData($data): void
     {
@@ -250,11 +228,6 @@ class TestableHeaders
     public function setDisabledList(string $list): void
     {
         $this->disabledList = $list;
-    }
-
-    public function setCustomJsList(string $list): void
-    {
-        $this->customJsList = $list;
     }
 
     public function getScripts(): array
@@ -317,17 +290,6 @@ class TestableHeaders
         }
 
         $list = array_map('trim', explode(',', $this->disabledList));
-
-        return in_array($name, $list, true);
-    }
-
-    public function isAllowedCustomJs(string $name): bool
-    {
-        if (empty($this->customJsList)) {
-            return false;
-        }
-
-        $list = array_map('trim', explode(',', $this->customJsList));
 
         return in_array($name, $list, true);
     }
