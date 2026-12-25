@@ -154,8 +154,6 @@
             <field name="enable_breadcrumbs" type="magebridge.boolean"/>
             <field name="enable_notfound" type="magebridge.boolean"/>
             <field name="enable_canonical" type="magebridge.boolean"/>
-            <field name="use_referer_for_homepage_redirects" type="magebridge.boolean"/>
-            <field name="use_homepage_for_homepage_redirects" type="magebridge.boolean"/>
 
             <field type="spacer" name="backend" class="fieldgroup"/>
             <field name="api_widgets" type="magebridge.boolean"/>
