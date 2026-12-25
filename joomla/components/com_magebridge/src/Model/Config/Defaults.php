@@ -116,8 +116,6 @@ final class Defaults
             'filter_store_from_url'               => '1',
             'show_help'                           => '1',
             'enable_canonical'                    => '1',
-            'use_referer_for_homepage_redirects'  => '1',
-            'use_homepage_for_homepage_redirects' => '0',
         ];
     }
 

@@ -154,8 +154,6 @@
             <field name="enable_breadcrumbs" type="boolean" default="0"/>
             <field name="enable_notfound" type="boolean" default="0"/>
             <field name="enable_canonical" type="boolean" default="0"/>
-            <field name="use_referer_for_homepage_redirects" type="boolean" default="0"/>
-            <field name="use_homepage_for_homepage_redirects" type="boolean" default="0"/>
 
             <field type="spacer" name="backend" class="fieldgroup"/>
             <field name="api_widgets" type="boolean" default="0"/>
