@@ -12,10 +12,7 @@
 joomla/components/com_magebridge/vendor/**
 
 # IDE - VSCode
-.vscode/*
-!.vscode/extensions.json
-!.vscode/launch.json
-!.vscode/settings.json
+.vscode/
 
 # System Files
 .DS_Store

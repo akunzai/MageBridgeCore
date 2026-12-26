@@ -19,10 +19,6 @@ services:
         source: ${LOCAL_WORKSPACE_FOLDER:-..}/.devcontainer/php.ini
         target: /usr/local/etc/php/php.ini
         read_only: true
-      - type: bind
-        source: ${LOCAL_WORKSPACE_FOLDER:-..}/.vscode
-        target: /var/www/html/.vscode
-        consistency: cached
     secrets:
       - ca.pem
     environment:
@@ -56,10 +52,6 @@ services:
         source: ${LOCAL_WORKSPACE_FOLDER:-..}/.devcontainer/php.ini
         target: /usr/local/etc/php/php.ini
         read_only: true
-      - type: bind
-        source: ${LOCAL_WORKSPACE_FOLDER:-..}/.vscode
-        target: /var/www/html/.vscode
-        consistency: cached
     secrets:
       - ca.pem
       - cert.pem
